@@ -11,9 +11,9 @@
 /* VOICE: do'stona, tez, maktab va ofis xaridiga mos
    IDEA: katakli maktab daftari — sahifa qog'oz, kartochkalar yopishtirma stikerlar
    PICTURE: har bir mahsulot o'z rangida chizilgan (SVG) — daftar, ruchka, qalam, papka
-   COLOUR: qog'oz oq + siyoh ko'k #3E5A3F + marker sariq #ffc83d; tunda siyoh fon
+   COLOUR: qog'oz oq + siyoh ko'k #2E7D5B + marker sariq #ffc83d; tunda siyoh fon
    TYPE/LAYOUT: Nunito 900/700; telefon uchun bitta ustun, pastda navigatsiya */
-:root{color-scheme:light dark;--bg:light-dark(#eef0e6,#0e1a14);--card:light-dark(#ffffff,#172a20);--ink:light-dark(#1E3A2E,#eef0e6);--mut:light-dark(#5e6d60,#a3ae9f);--line:light-dark(#dcdfcf,#28402f);--blue:light-dark(#3E5A3F,#C7CBB8);--yel:#C7CBB8;--red:#c0392b;--ok:#3E5A3F}
+:root{color-scheme:light dark;--bg:light-dark(#f1faf5,#08201a);--card:light-dark(#ffffff,#0f2e24);--ink:light-dark(#0E3B2E,#eafbf2);--mut:light-dark(#4f6b60,#9cc7b4);--line:light-dark(#cfe9dc,#1d4536);--blue:light-dark(#2E7D5B,#D6F7E8);--yel:#D6F7E8;--red:#c0392b;--ok:#2E7D5B}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -28,12 +28,12 @@ button{cursor:pointer;border:0;background:none}
 </style>
 <style>/* ===== PREMIUM: 3D va animatsiyalar ===== */
 body::before,body::after{content:'';position:fixed;z-index:-1;width:60vmax;height:60vmax;border-radius:50%;filter:blur(70px);opacity:.35;pointer-events:none;animation:blob 18s ease-in-out infinite alternate}
-body::before{background:#3E5A3F;top:-25vmax;left:-20vmax}
+body::before{background:#2E7D5B;top:-25vmax;left:-20vmax}
 body::after{background:var(--yel);bottom:-30vmax;right:-25vmax;animation-delay:-9s;opacity:.25}
 @keyframes blob{to{transform:translate(12vmax,10vmax) scale(1.15)}}
 .view.on{animation:vin .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes vin{from{opacity:0;transform:perspective(900px) translateY(18px) rotateX(7deg)}to{opacity:1;transform:none}}
-.add,.big,.sm{position:relative;overflow:hidden;background:linear-gradient(135deg,#4d6d4e,#3E5A3F 55%,#1E3A2E)}
+.add,.big,.sm{position:relative;overflow:hidden;background:linear-gradient(135deg,#3a9a70,#2E7D5B 55%,#0E3B2E)}
 .add::after,.big::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
 @keyframes shine{0%,70%{left:-60%}100%{left:130%}}
 .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
@@ -43,7 +43,7 @@ body::after{background:var(--yel);bottom:-30vmax;right:-25vmax;animation-delay:-
 .flyer{position:fixed;z-index:80;pointer-events:none;filter:drop-shadow(0 12px 14px rgba(0,0,0,.3))}
 #confetti{position:fixed;inset:0;z-index:70;pointer-events:none}
 /* splash */
-#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3E5A3F,#1E3A2E 70%);color:#fff;transition:opacity .5s,visibility .5s}
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#2E7D5B,#0E3B2E 70%);color:#fff;transition:opacity .5s,visibility .5s}
 #splash.off{opacity:0;visibility:hidden}
 #splash .sp{display:grid;justify-items:center;gap:14px;animation:spin3 1s cubic-bezier(.2,.8,.2,1)}
 #splash .lg{width:96px;height:96px;border-radius:28px;background:#fff;display:grid;place-items:center;box-shadow:8px 8px 0 var(--yel),0 30px 60px rgba(0,0,0,.35);transform-style:preserve-3d;animation:lgspin 1.4s cubic-bezier(.2,.8,.2,1)}
@@ -58,7 +58,7 @@ body::after{background:var(--yel);bottom:-30vmax;right:-25vmax;animation-delay:-
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="sp">
-  <div class="lg"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#3E5A3F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg></div>
+  <div class="lg"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#2E7D5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg></div>
   <b id="spName">Kanselyariya</b><small>Maktab va ofis uchun hammasi</small>
 </div></div>
 
@@ -87,7 +87,7 @@ body::after{background:var(--yel);bottom:-30vmax;right:-25vmax;animation-delay:-
 .bn{flex:0 0 88%;scroll-snap-align:start;border-radius:20px;padding:18px;color:#fff;position:relative;overflow:hidden;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end}
 .bn h2{font-size:24px;max-width:62%}.bn p{margin:6px 0 0;font-size:14px;max-width:60%;opacity:.92}
 .bimg{position:absolute;right:12px;top:50%;width:40%;aspect-ratio:1;margin-top:-20%;border-radius:20px;background:#fff;padding:8px;box-shadow:0 16px 28px -10px rgba(0,0,0,.45);transform:rotate(6deg)}.bimg img{width:100%;height:100%;object-fit:contain;display:block}
-.bn .tag{position:absolute;top:14px;left:18px;background:var(--yel);color:#1E3A2E;font-weight:900;font-size:13px;padding:3px 10px;border-radius:99px}
+.bn .tag{position:absolute;top:14px;left:18px;background:var(--yel);color:#0E3B2E;font-weight:900;font-size:13px;padding:3px 10px;border-radius:99px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:99px;background:var(--card);border:2px solid var(--line);font-weight:800;font-size:14px;white-space:nowrap}
 .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -101,29 +101,29 @@ body::after{background:var(--yel);bottom:-30vmax;right:-25vmax;animation-delay:-
 .pc h3{font-size:15px;font-weight:800;line-height:1.25;min-height:2.5em;cursor:pointer}
 .pc .old{font-size:13px;color:var(--mut);text-decoration:line-through}
 .price{font-weight:900;font-size:17px;white-space:nowrap}
-.sale{position:absolute;top:16px;left:16px;background:#1E3A2E;color:#C7CBB8;font-size:12px;font-weight:900;padding:2px 8px;border-radius:8px}
+.sale{position:absolute;top:16px;left:16px;background:#0E3B2E;color:#D6F7E8;font-size:12px;font-weight:900;padding:2px 8px;border-radius:8px}
 .add{height:42px;border-radius:12px;background:var(--blue);color:#fff;font-weight:900;font-size:15px}
 .qty{display:flex;align-items:center;justify-content:space-between;height:42px;border-radius:12px;background:color-mix(in srgb,var(--blue) 14%,var(--card));font-weight:900}
 .qty button{width:44px;height:42px;font-size:22px;font-weight:900;color:var(--blue)}
 .note{font-size:13px;color:var(--mut);margin:14px 0 0}
 .empty{text-align:center;color:var(--mut);padding:40px 10px}
 /* hero 3D sahna */
-.hero{position:relative;margin-top:14px;border-radius:26px;overflow:hidden;min-height:210px;padding:22px 20px;color:#fff;background:linear-gradient(140deg,#4d6d4e 0%,#3E5A3F 40%,#1E3A2E 100%);box-shadow:0 22px 40px -18px rgba(30,58,46,.7);isolation:isolate}
+.hero{position:relative;margin-top:14px;border-radius:26px;overflow:hidden;min-height:210px;padding:22px 20px;color:#fff;background:linear-gradient(140deg,#3a9a70 0%,#2E7D5B 40%,#0E3B2E 100%);box-shadow:0 22px 40px -18px rgba(14,59,46,.7);isolation:isolate}
 .hero::before{content:'';position:absolute;z-index:-1;width:300px;height:300px;right:-80px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%)}
-.hero::after{content:'';position:absolute;z-index:-1;width:260px;height:260px;left:-90px;bottom:-140px;border-radius:50%;background:radial-gradient(circle,rgba(199,203,184,.35),transparent 65%)}
+.hero::after{content:'';position:absolute;z-index:-1;width:260px;height:260px;left:-90px;bottom:-140px;border-radius:50%;background:radial-gradient(circle,rgba(214,247,232,.35),transparent 65%)}
 .tile{background:#fff;border-radius:18px;padding:6px;box-shadow:0 18px 26px -10px rgba(0,0,0,.45)}.tile img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
 .hero h2{font-size:clamp(25px,7vw,34px);max-width:56%;position:relative;z-index:2;text-shadow:0 4px 18px rgba(0,0,0,.25)}
 .hero p{margin:8px 0 0;max-width:55%;font-size:14px;opacity:.9;position:relative;z-index:2}
-.hero .cta{margin-top:14px;height:42px;padding:0 18px;border-radius:12px;background:var(--yel);color:#1E3A2E;font-weight:900;position:relative;z-index:2;box-shadow:0 6px 0 #9ea38c}
-.hero .cta:active{transform:translateY(4px);box-shadow:0 2px 0 #9ea38c}
+.hero .cta{margin-top:14px;height:42px;padding:0 18px;border-radius:12px;background:var(--yel);color:#0E3B2E;font-weight:900;position:relative;z-index:2;box-shadow:0 6px 0 #9fd3bb}
+.hero .cta:active{transform:translateY(4px);box-shadow:0 2px 0 #9fd3bb}
 .scene{position:absolute;inset:0;perspective:700px;pointer-events:none}
-.fl{position:absolute;width:var(--s);transform:translate3d(calc(var(--px,0)*var(--d)*1px),calc(var(--py,0)*var(--d)*1px),0);transition:transform .25s ease-out}
-.fl .tile{animation:float var(--t,6s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+.flt{position:absolute;width:var(--s);transform:translate3d(calc(var(--px,0)*var(--d)*1px),calc(var(--py,0)*var(--d)*1px),0);transition:transform .25s ease-out}
+.flt .tile{animation:float var(--t,6s) ease-in-out infinite;animation-delay:var(--dl,0s)}
 @keyframes float{0%,100%{transform:translateY(0) rotate(var(--r,0deg)) rotateY(0)}50%{transform:translateY(-12px) rotate(calc(var(--r,0deg) + 8deg)) rotateY(25deg)}}
 /* 3D kartochkalar */
 [hidden]{display:none!important}
-.pc{transform-style:preserve-3d;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;box-shadow:0 1px 0 var(--line),0 10px 24px -16px rgba(30,58,46,.35)}
-.pc.tilt{transition:transform .08s linear,box-shadow .2s;box-shadow:0 26px 40px -20px rgba(30,58,46,.55)}
+.pc{transform-style:preserve-3d;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;box-shadow:0 1px 0 var(--line),0 10px 24px -16px rgba(14,59,46,.35)}
+.pc.tilt{transition:transform .08s linear,box-shadow .2s;box-shadow:0 26px 40px -20px rgba(14,59,46,.55)}
 .pc:active{transform:perspective(800px) scale(.97)}
 .grid.anim .pc{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*55ms)}
 @keyframes rise{from{opacity:0;transform:perspective(800px) translateY(40px) rotateX(25deg) scale(.92)}}
@@ -137,17 +137,17 @@ body::after{background:var(--yel);bottom:-30vmax;right:-25vmax;animation-delay:-
 .pc .add,.pc .qty{transform:translateZ(10px)}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
 .chip{transition:transform .2s,background .2s}.chip:active{transform:scale(.94)}
-.chip.on{background:linear-gradient(135deg,#4d6d4e,#1E3A2E);box-shadow:0 8px 16px -8px rgba(30,58,46,.8)}
+.chip.on{background:linear-gradient(135deg,#3a9a70,#0E3B2E);box-shadow:0 8px 16px -8px rgba(14,59,46,.8)}
 .banners{perspective:900px}
 .bn{transition:transform .15s linear;transform-style:preserve-3d;box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
 .bimg{animation:bobr 5s ease-in-out infinite}@keyframes bobr{50%{transform:rotate(2deg) translateY(-6px)}}
 </style>
 <section class="hero" id="hero">
   <div class="scene" id="scene">
-    <div class="fl" style="--s:92px;right:4%;top:14px;--d:14;--r:-12deg;--t:6s"></div>
-    <div class="fl" style="--s:70px;right:30%;bottom:-6px;--d:24;--r:18deg;--t:7s;--dl:-2s"></div>
-    <div class="fl" style="--s:80px;right:-4%;bottom:6px;--d:32;--r:-24deg;--t:5.5s;--dl:-1s"></div>
-    <div class="fl" style="--s:54px;right:28%;top:8px;--d:40;--r:30deg;--t:6.5s;--dl:-3s"></div>
+    <div class="flt" style="--s:92px;right:4%;top:14px;--d:14;--r:-12deg;--t:6s"></div>
+    <div class="flt" style="--s:70px;right:30%;bottom:-6px;--d:24;--r:18deg;--t:7s;--dl:-2s"></div>
+    <div class="flt" style="--s:80px;right:-4%;bottom:6px;--d:32;--r:-24deg;--t:5.5s;--dl:-1s"></div>
+    <div class="flt" style="--s:54px;right:28%;top:8px;--d:40;--r:30deg;--t:6.5s;--dl:-3s"></div>
   </div>
   <h2>Maktab va ofis uchun hammasi</h2>
   <p>Bugun buyurtma bering — tez va qulay yetkazamiz</p>
@@ -175,7 +175,8 @@ body::after{background:var(--yel);bottom:-30vmax;right:-25vmax;animation-delay:-
 .row.tot{font-size:20px;font-weight:900;border-top:2px dashed var(--line);margin-top:6px;padding-top:10px}
 .big{width:100%;height:54px;border-radius:16px;background:var(--blue);color:#fff;font-weight:900;font-size:17px;box-shadow:0 4px 0 color-mix(in srgb,var(--blue) 60%,#000)}
 .big:disabled{opacity:.5}
-.ghost{width:100%;height:48px;border-radius:14px;border:2px solid var(--line);font-weight:800;margin-top:10px}
+.ghost{width:100%;height:48px;border-radius:14px;border:2px solid var(--line);font-weight:800;margin-top:10px;color:var(--ink);background:var(--card)}
+.bad{border-color:var(--red)!important;animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .hint{background:color-mix(in srgb,var(--yel) 30%,var(--card));border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px}
 </style>
 <h2 class="ttl">Savat</h2>
@@ -255,7 +256,7 @@ form{display:flex;flex-direction:column;gap:14px}
 
 <!-- ===== MAHSULOT OYNASI ===== -->
 <style>
-.sheet{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(14,26,20,.55)}
+.sheet{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(8,32,26,.55)}
 .sheet.on{display:flex}
 .sh{background:var(--bg);width:100%;max-width:720px;border-radius:24px 24px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .25s ease}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
@@ -271,8 +272,8 @@ form{display:flex;flex-direction:column;gap:14px}
 nav.nav{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px)}
 .nav button svg{padding:3px 16px;box-sizing:content-box;border-radius:99px;transition:background .3s,transform .3s}
 .nav button.on svg{background:color-mix(in srgb,var(--blue) 16%,transparent);transform:translateY(-2px)}
-.done .ok{box-shadow:0 0 0 0 rgba(62,90,63,.5);animation:pop .5s cubic-bezier(.3,1.6,.5,1),pulse 2s .5s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 22px rgba(62,90,63,0)}100%{box-shadow:0 0 0 0 rgba(62,90,63,0)}}
+.done .ok{box-shadow:0 0 0 0 rgba(46,125,91,.5);animation:pop .5s cubic-bezier(.3,1.6,.5,1),pulse 2s .5s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 22px rgba(46,125,91,0)}100%{box-shadow:0 0 0 0 rgba(46,125,91,0)}}
 .shrow{display:flex;gap:10px;align-items:center}.shrow .qty{width:140px;flex:none}.shrow .big{flex:1}
 </style>
 <div class="sheet" id="sheet"><div class="sh" id="sh"></div></div>
@@ -283,7 +284,7 @@ nav.nav{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filte
 .nav .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
 .nav button{height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:800;color:var(--mut);position:relative}
 .nav button.on{color:var(--blue)}
-.badge{position:absolute;top:8px;left:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#3E5A3F;color:#fff;font-size:12px;display:grid;place-items:center;box-shadow:0 0 0 2px var(--card)}
+.badge{position:absolute;top:8px;left:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#2E7D5B;color:#fff;font-size:12px;display:grid;place-items:center;box-shadow:0 0 0 2px var(--card)}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:800;font-size:14px;z-index:60;transition:.25s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%)}
 </style>
@@ -302,8 +303,8 @@ const CONFIG = {
   adminUsername: "",            // buyurtma ketadigan Telegram username, @ belgisisiz (masalan: kanstovar_admin)
   orderWebhook: "/api/order",   // server: bot orqali admin guruhiga yuboradi
   qrPayLink: "",                // QR to'lov havolasi (Click/Payme/Uzum) — rahbar kiritadi
-  cardNumber: "8600 0000 0000 0000",  // ixtiyoriy; bo'sh qoldirilsa "Karta" usuli yashiriladi
-  cardOwner: "Ism Familiya",
+  cardNumber: "",              // ixtiyoriy; masalan "8600 1234 5678 9012" — bo'sh bo'lsa "Karta" usuli yashiriladi
+  cardOwner: "",
   deliveryFee: 15000, freeFrom: 200000,
   phone: "+998 90 000 00 00"
 };
@@ -323,12 +324,12 @@ const ART = {
   daftar: c => `<svg viewBox="0 0 100 100"><rect x="24" y="14" width="56" height="74" rx="6" fill="${c}"/><rect x="24" y="14" width="56" height="74" rx="6" fill="#000" opacity=".12" transform="translate(4 4)"/><rect x="24" y="14" width="56" height="74" rx="6" fill="${c}"/><rect x="38" y="30" width="32" height="14" rx="3" fill="#fff" opacity=".9"/><path d="M42 36h22M42 40h14" stroke="${c}" stroke-width="2"/>${[22,34,46,58,70,82].map(y=>`<rect x="18" y="${y-3}" width="12" height="5" rx="2.5" fill="#cfd4e2" stroke="#8a91a8" stroke-width="1"/>`).join('')}</svg>`,
   ruchka: c => `<svg viewBox="0 0 100 100"><g transform="rotate(-40 50 50)"><rect x="44" y="8" width="12" height="70" rx="6" fill="${c}"/><rect x="44" y="8" width="5" height="70" rx="2.5" fill="#fff" opacity=".3"/><rect x="45" y="56" width="10" height="16" fill="#2a2f45" opacity=".85"/><path d="M45 78h10l-5 14z" fill="#c9ced9"/><path d="M49 88h2l-1 5z" fill="#2a2f45"/><rect x="55" y="14" width="4" height="26" rx="2" fill="#c9ced9"/></g></svg>`,
   qalam: c => `<svg viewBox="0 0 100 100"><g transform="rotate(-40 50 50)"><rect x="43" y="6" width="14" height="66" fill="${c}"/><rect x="43" y="6" width="5" height="66" fill="#fff" opacity=".28"/><rect x="43" y="2" width="14" height="8" rx="2" fill="#f08fa2"/><rect x="43" y="9" width="14" height="4" fill="#c9ced9"/><path d="M43 72h14l-7 18z" fill="#f3d3a4"/><path d="M47.5 83h5l-2.5 7z" fill="#2a2f45"/></g></svg>`,
-  rangli: c => `<svg viewBox="0 0 100 100">${['#e8452c','#ffc83d','#16a06a','#3E5A3F','#8b4fd8'].map((k,i)=>`<g transform="rotate(${-24+i*12} 50 92)"><rect x="45" y="14" width="10" height="62" fill="${k}"/><path d="M45 76h10l-5 13z" fill="#f3d3a4"/><path d="M48.5 85h3l-1.5 4z" fill="${k}"/></g>`).join('')}</svg>`,
+  rangli: c => `<svg viewBox="0 0 100 100">${['#e8452c','#ffc83d','#16a06a','#2E7D5B','#8b4fd8'].map((k,i)=>`<g transform="rotate(${-24+i*12} 50 92)"><rect x="45" y="14" width="10" height="62" fill="${k}"/><path d="M45 76h10l-5 13z" fill="#f3d3a4"/><path d="M48.5 85h3l-1.5 4z" fill="${k}"/></g>`).join('')}</svg>`,
   papka: c => `<svg viewBox="0 0 100 100"><path d="M12 28a5 5 0 015-5h22l7 8h37a5 5 0 015 5v42a5 5 0 01-5 5H17a5 5 0 01-5-5z" fill="${c}" opacity=".75"/><rect x="20" y="30" width="56" height="40" rx="3" fill="#fff"/><path d="M10 40a5 5 0 015-5h70a5 5 0 015 5v38a5 5 0 01-5 5H15a5 5 0 01-5-5z" fill="${c}"/><rect x="40" y="52" width="20" height="8" rx="4" fill="#fff" opacity=".85"/></svg>`,
   qogoz: c => `<svg viewBox="0 0 100 100"><rect x="18" y="56" width="64" height="26" rx="3" fill="${c}"/><rect x="18" y="56" width="64" height="8" fill="#fff" opacity=".35"/><rect x="22" y="22" width="56" height="36" rx="2" fill="#fff" stroke="#cfd4e2" transform="rotate(-6 50 40)"/><rect x="24" y="24" width="56" height="34" rx="2" fill="#fff" stroke="#cfd4e2"/><text x="50" y="74" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" font-family="Nunito,sans-serif">A4</text></svg>`,
   sumka: c => `<svg viewBox="0 0 100 100"><path d="M36 24a14 14 0 0128 0" fill="none" stroke="#2a2f45" stroke-width="5"/><rect x="20" y="24" width="60" height="64" rx="16" fill="${c}"/><rect x="28" y="56" width="44" height="26" rx="8" fill="#000" opacity=".18"/><rect x="28" y="54" width="44" height="26" rx="8" fill="${c}"/><rect x="28" y="54" width="44" height="26" rx="8" fill="#fff" opacity=".18"/><rect x="44" y="60" width="12" height="4" rx="2" fill="#ffc83d"/><rect x="26" y="30" width="6" height="22" rx="3" fill="#fff" opacity=".3"/></svg>`,
   chizgich: c => `<svg viewBox="0 0 100 100"><g transform="rotate(-30 50 50)"><rect x="8" y="38" width="84" height="22" rx="3" fill="${c}"/><rect x="8" y="38" width="84" height="6" fill="#fff" opacity=".3"/>${Array.from({length:16},(_,i)=>`<rect x="${12+i*5}" y="38" width="1.6" height="${i%2?6:10}" fill="#2a2f45"/>`).join('')}</g><path d="M20 84l20-34 20 34z" fill="none" stroke="#2a2f45" stroke-width="4" stroke-linejoin="round" opacity=".7"/></svg>`,
-  boyoq: c => `<svg viewBox="0 0 100 100"><path d="M50 14c24 0 40 15 40 33 0 12-10 14-18 13-7-1-11 4-9 10 3 9-4 16-14 16C27 86 10 70 10 49 10 29 27 14 50 14z" fill="#f3e4c6"/><circle cx="74" cy="47" r="5" fill="${'var(--bg)'}"/>${[['#e8452c',30,34],['#ffc83d',48,26],['#16a06a',66,30],['#3E5A3F',26,54],['#8b4fd8',36,70]].map(([k,x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="${k}"/>`).join('')}</svg>`,
+  boyoq: c => `<svg viewBox="0 0 100 100"><path d="M50 14c24 0 40 15 40 33 0 12-10 14-18 13-7-1-11 4-9 10 3 9-4 16-14 16C27 86 10 70 10 49 10 29 27 14 50 14z" fill="#f3e4c6"/><circle cx="74" cy="47" r="5" fill="${'var(--bg)'}"/>${[['#e8452c',30,34],['#ffc83d',48,26],['#16a06a',66,30],['#2E7D5B',26,54],['#8b4fd8',36,70]].map(([k,x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="${k}"/>`).join('')}</svg>`,
   kalk: c => `<svg viewBox="0 0 100 100"><rect x="24" y="10" width="52" height="80" rx="10" fill="${c}"/><rect x="31" y="18" width="38" height="16" rx="3" fill="#cfe8d8"/><text x="66" y="30" text-anchor="end" font-size="10" font-weight="900" fill="#2a2f45" font-family="monospace">1 250</text>${[0,1,2,3].map(r=>[0,1,2].map(k=>`<rect x="${31+k*13}" y="${40+r*12}" width="10" height="9" rx="2.5" fill="#fff" opacity="${r===3&&k===2?1:.85}"/>`).join('')).join('')}</svg>`,
   tolam: c => `<svg viewBox="0 0 100 100"><rect x="14" y="30" width="72" height="50" rx="10" fill="${c}"/><path d="M36 30v-6a4 4 0 014-4h20a4 4 0 014 4v6" fill="none" stroke="#2a2f45" stroke-width="4"/><rect x="14" y="48" width="72" height="6" fill="#000" opacity=".15"/><g transform="translate(58 4) rotate(20)"><rect x="0" y="0" width="7" height="34" fill="#ffc83d"/><path d="M0 34h7l-3.5 8z" fill="#f3d3a4"/></g><rect x="24" y="12" width="20" height="26" rx="2" fill="#fff" stroke="#cfd4e2" transform="rotate(-12 34 25)"/></svg>`
 };
@@ -389,9 +390,9 @@ const P = [
   {"id": 48, "c": "ofis", "f": "oq-doska", "n": "Oq doska, tagligi bilan", "p": 350000, "pop": 12, "s": ["Magnitli", "Tagligi bilan"]}
 ];
 const BANNERS = [
-  {t:"Maktabga tayyormisiz?",d:"Ortopedik ryukzak — 290 000 so'm",tag:'−15%',bg:'linear-gradient(135deg,#1E3A2E,#3E5A3F)',f:'ryukzak',go:'maktab'},
-  {t:"Ofis qog'ozi A4",d:"500 varaq — 62 000 so'm",tag:'Ulgurji',bg:'linear-gradient(135deg,#3E5A3F,#6f8c6b)',f:'a4-qogoz-iq',go:'qogoz'},
-  {t:"Bepul yetkazish",d:"200 000 so'mdan ortiq xaridga",tag:'Aksiya',bg:'linear-gradient(135deg,#2c4a38,#1E3A2E)',f:'rangli-qalamlar-24',go:'all'}
+  {t:"Maktabga tayyormisiz?",d:"Ortopedik ryukzak — 290 000 so'm",tag:'−15%',bg:'linear-gradient(135deg,#0E3B2E,#2E7D5B)',f:'ryukzak',go:'maktab'},
+  {t:"Ofis qog'ozi A4",d:"500 varaq — 62 000 so'm",tag:'Ulgurji',bg:'linear-gradient(135deg,#2E7D5B,#4fae85)',f:'a4-qogoz-iq',go:'qogoz'},
+  {t:"Bepul yetkazish",d:"200 000 so'mdan ortiq xaridga",tag:'Aksiya',bg:'linear-gradient(135deg,#17513f,#0E3B2E)',f:'rangli-qalamlar-24',go:'all'}
 ];
 
 /* ================= HOLAT ================= */
@@ -421,7 +422,7 @@ function renderGrid(anim){
 }
 function renderCart(){
   const items=Object.entries(cart).map(([id,q])=>({p:P.find(x=>x.id==id),q})).filter(x=>x.p);
-  if(!items.length){ $('#cartList').innerHTML=`<div class="empty"><div style="width:120px;margin:0 auto 10px">${ART.sumka('#3E5A3F')}</div>Savat hozircha bo'sh.<br><button class="big" style="margin-top:16px" data-go="home">Xarid qilish</button></div>`; $('#cartSum').innerHTML=''; return; }
+  if(!items.length){ $('#cartList').innerHTML=`<div class="empty"><div style="width:120px;margin:0 auto 10px">${ART.sumka('#2E7D5B')}</div>Savat hozircha bo'sh.<br><button class="big" style="margin-top:16px" data-go="home">Xarid qilish</button></div>`; $('#cartSum').innerHTML=''; return; }
   $('#cartList').innerHTML=items.map(({p,q})=>`<div class="ci"><div class="art">${pic(p.f)}</div>
     <div class="nm">${esc(p.n)}<small>${som(p.p)} × ${q} = ${som(p.p*q)}</small></div>${qtyCtl(p)}</div>`).join('');
   const left=CONFIG.freeFrom-subtotal();
@@ -448,7 +449,7 @@ function renderCheck(){
   $('#addrBox').hidden = del!=='delivery';
   $('#segPay').innerHTML=PAYS.map(x=>`<button type="button" class="opt ${pay===x.id?'on':''}" data-pay="${x.id}">${icon(x.ic)}<span>${x.n}<small>${x.d}</small></span></button>`).join('');
   const t=som(subtotal()+fee());
-  $('#payBox').innerHTML = pay==='qr' ? `<div class="box">Buyurtmadan so'ng <b>${t}</b> ni QR havola orqali to'lang va chekni operatorga yuboring.<br><br>${CONFIG.qrPayLink?`<a class="sm" href="${esc(CONFIG.qrPayLink)}" target="_blank" rel="noopener" id="qrOpen">To'lov sahifasini ochish</a>`:`<i style="color:var(--mut)">QR havola hali kiritilmagan — rahbar sozlamada qo'shadi.</i>`}</div>`
+  $('#payBox').innerHTML = pay==='qr' ? `<div class="box"><b>${t}</b> ni QR kod orqali to'laysiz va chekni operatorga yuborasiz.<br><br>${CONFIG.qrPayLink?`<a class="sm" href="${esc(CONFIG.qrPayLink)}" target="_blank" rel="noopener" id="qrOpen">To'lov sahifasini ochish</a>`:`<b>Buyurtmadan so'ng operator sizga QR to'lov havolasini yuboradi.</b>`}</div>`
     : pay==='card' ? `<div class="box">Quyidagi kartaga <b>${t}</b> o'tkazing:<div class="cn">${esc(CONFIG.cardNumber)}</div>${esc(CONFIG.cardOwner)}<br><br><button type="button" class="sm" id="copyCard">Nusxa olish</button></div>`
     : pay==='debt' ? `<div class="box">Qarzga savdo faqat doimiy mijozlar uchun. Buyurtmani rahbar tasdiqlaydi, so'ng siz bilan bog'lanamiz.</div>`
     : `<div class="box">To'lovni mahsulotni qabul qilganda naqd amalga oshirasiz.</div>`;
@@ -513,8 +514,10 @@ async function submit(e){
   e.preventDefault();
   const name=$('#fName').value.trim(), phone=$('#fPhone').value.trim(), addr=$('#fAddr').value.trim();
   const digits=phone.replace(/\D/g,'');
-  $('#err').textContent = !name?'Ismingizni yozing.' : digits.length<9?"Telefon raqamni to'liq yozing." : del==='delivery'&&!addr?'Yetkazish manzilini yozing.' : '';
-  if($('#err').textContent){ try{ inTg&&tg.HapticFeedback.notificationOccurred('error'); }catch(x){} return; }
+  document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+  const bad = !name?['#fName','Ismingizni yozing.'] : (digits.length<9||digits.length>12)?['#fPhone',"Telefon raqamni to'liq yozing: +998 90 123 45 67"] : del==='delivery'&&!addr?['#fAddr','Yetkazish manzilini yozing.'] : null;
+  $('#err').textContent = bad?bad[1]:'';
+  if(bad){ const f=$(bad[0]); f.classList.add('bad'); f.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>f.focus({preventScroll:true}),350); toast(bad[1]); try{ inTg&&tg.HapticFeedback.notificationOccurred('error'); }catch(x){} return; }
   const u=inTg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;
   const o={no:String(Date.now()).slice(-6),name,phone,del,addr,land:$('#fLand').value.trim(),pay:PAYS.find(x=>x.id===pay).n,payId:pay,
     note:$('#fNote').value.trim(),lines:Object.entries(cart).map(([id,q])=>{const p=P.find(x=>x.id==id);return {id:p.id,n:p.n,p:p.p,q}}),
@@ -558,7 +561,7 @@ if(inTg){
     if(u){ $('#hello').innerHTML=`Salom,<br><b style="color:var(--ink)">${esc(u.first_name)}</b>`; if(!$('#fName').value) $('#fName').value=u.first_name+(u.last_name?' '+u.last_name:''); }
     tg.BackButton.onClick(back);
     tg.MainButton.onClick(()=>go('cart'));
-    if(tg.requestContact){ $('#askContact').hidden=false; $('#askContact').onclick=()=>tg.requestContact((ok,res)=>{ const ph=res&&res.responseUnsafe&&res.responseUnsafe.contact&&res.responseUnsafe.contact.phone_number; if(ok&&ph){ $('#fPhone').value=(ph.startsWith('+')?'':'+')+ph; toast('Raqam olindi'); } }); }
+    if(tg.requestContact){ $('#askContact').hidden=false; $('#askContact').onclick=()=>tg.requestContact((ok,res)=>{ const ph=res&&res.responseUnsafe&&res.responseUnsafe.contact&&res.responseUnsafe.contact.phone_number; if(ok&&ph){ $('#fPhone').value=ph; $('#fPhone').dispatchEvent(new Event('input')); toast('Raqam olindi'); } }); }
   }catch(x){}
 }
 
@@ -577,6 +580,9 @@ document.addEventListener('click',e=>{
   else if(t.id==='toHome') go('home');
 });
 $('#q').addEventListener('input',renderGrid);
+$('#fPhone').addEventListener('input',e=>{ let d=e.target.value.replace(/\D/g,''); if(d.startsWith('998')) d=d.slice(3); d=d.slice(0,9);
+  const p=[d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7,9)].filter(Boolean).join(' '); e.target.value=d?'+998 '+p:''; e.target.classList.remove('bad'); $('#err').textContent=''; });
+['#fName','#fAddr'].forEach(id=>$(id).addEventListener('input',e=>e.target.classList.remove('bad')));
 $('#sort').addEventListener('change',renderGrid);
 $('#form').addEventListener('submit',submit);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&sheetId) closeSheet(); });
@@ -584,7 +590,7 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&sheetId) closeShee
 /* ================= PREMIUM EFFEKTLAR ================= */
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // sahnadagi suzuvchi buyumlar
-['daftar-a5-kok','tekstmarker-5','kalkulyator','rangli-qalamlar-24'].forEach((f,i)=>{ const el=document.querySelectorAll('#scene .fl')[i]; if(el) el.innerHTML=`<div class="tile">${pic(f,1)}</div>`; });
+['daftar-a5-kok','tekstmarker-5','kalkulyator','rangli-qalamlar-24'].forEach((f,i)=>{ const el=document.querySelectorAll('#scene .flt')[i]; if(el) el.innerHTML=`<div class="tile">${pic(f,1)}</div>`; });
 // parallaks: barmoq/sichqoncha va telefon egilishi
 function par(x,y){ const h=$('#hero'); if(h){ h.style.setProperty('--px',x.toFixed(2)); h.style.setProperty('--py',y.toFixed(2)); } }
 document.addEventListener('pointermove',e=>{ if(e.pointerType==='mouse') par(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5); },{passive:true});
@@ -619,7 +625,7 @@ function fly(btn){ const badge=$('#badge'); const card=btn.closest('.pc,.sh'); c
   an.onfinish=()=>{ f.remove(); bump(); }; }
 // konfetti
 function confetti(){ if(RM) return; const c=document.createElement('canvas'); c.id='confetti'; document.body.appendChild(c); const x=c.getContext('2d');
-  const W=c.width=innerWidth*devicePixelRatio, H=c.height=innerHeight*devicePixelRatio; const cols=['#1E3A2E','#3E5A3F','#C7CBB8','#ffffff','#8aa58a','#e4e7da'];
+  const W=c.width=innerWidth*devicePixelRatio, H=c.height=innerHeight*devicePixelRatio; const cols=['#0E3B2E','#2E7D5B','#D6F7E8','#ffffff','#7fcfa9','#eafbf2'];
   const ps=Array.from({length:150},()=>({x:W/2,y:H*.38,vx:(Math.random()-.5)*26*devicePixelRatio,vy:(-Math.random()*22-6)*devicePixelRatio,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.4,w:(6+Math.random()*7)*devicePixelRatio,c:cols[Math.random()*cols.length|0]}));
   const t0=performance.now(); (function fr(t){ x.clearRect(0,0,W,H); ps.forEach(p=>{ p.vy+=.6*devicePixelRatio; p.vx*=.985; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr;
     x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.scale(1,Math.cos(p.r*3)); x.fillStyle=p.c; x.fillRect(-p.w/2,-p.w/3,p.w,p.w*.66); x.restore(); });
