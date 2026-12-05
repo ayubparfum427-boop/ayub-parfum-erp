@@ -26,8 +26,41 @@ button{cursor:pointer;border:0;background:none}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>/* ===== PREMIUM: 3D va animatsiyalar ===== */
+body::before,body::after{content:'';position:fixed;z-index:-1;width:60vmax;height:60vmax;border-radius:50%;filter:blur(70px);opacity:.35;pointer-events:none;animation:blob 18s ease-in-out infinite alternate}
+body::before{background:#5b74f0;top:-25vmax;left:-20vmax}
+body::after{background:var(--yel);bottom:-30vmax;right:-25vmax;animation-delay:-9s;opacity:.25}
+@keyframes blob{to{transform:translate(12vmax,10vmax) scale(1.15)}}
+.view.on{animation:vin .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes vin{from{opacity:0;transform:perspective(900px) translateY(18px) rotateX(7deg)}to{opacity:1;transform:none}}
+.add,.big,.sm{position:relative;overflow:hidden;background:linear-gradient(135deg,#3a5cff,#2348d8 55%,#1b37b0)}
+.add::after,.big::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.badge.bump{animation:bump .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes bump{40%{transform:scale(1.6)}}
+.flyer{position:fixed;z-index:80;pointer-events:none;filter:drop-shadow(0 12px 14px rgba(0,0,0,.3))}
+#confetti{position:fixed;inset:0;z-index:70;pointer-events:none}
+/* splash */
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3a5cff,#1b2c8c 70%);color:#fff;transition:opacity .5s,visibility .5s}
+#splash.off{opacity:0;visibility:hidden}
+#splash .sp{display:grid;justify-items:center;gap:14px;animation:spin3 1s cubic-bezier(.2,.8,.2,1)}
+#splash .lg{width:96px;height:96px;border-radius:28px;background:#fff;display:grid;place-items:center;box-shadow:8px 8px 0 var(--yel),0 30px 60px rgba(0,0,0,.35);transform-style:preserve-3d;animation:lgspin 1.4s cubic-bezier(.2,.8,.2,1)}
+#splash path{stroke-dasharray:60;stroke-dashoffset:60;animation:draw 1s .3s ease forwards}
+#splash b{font-size:28px;font-weight:900;letter-spacing:.01em;animation:upin .6s .5s both}
+#splash small{opacity:.8;animation:upin .6s .7s both}
+@keyframes lgspin{from{transform:perspective(500px) rotateY(-180deg) scale(.4)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes upin{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){#splash{display:none}}
+</style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="sp">
+  <div class="lg"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#2348d8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg></div>
+  <b id="spName">Kanselyariya</b><small>Maktab va ofis uchun hammasi</small>
+</div></div>
 
 <style>
 .top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
@@ -74,7 +107,48 @@ button{cursor:pointer;border:0;background:none}
 .qty button{width:44px;height:42px;font-size:22px;font-weight:900;color:var(--blue)}
 .note{font-size:13px;color:var(--mut);margin:14px 0 0}
 .empty{text-align:center;color:var(--mut);padding:40px 10px}
+/* hero 3D sahna */
+.hero{position:relative;margin-top:14px;border-radius:26px;overflow:hidden;min-height:210px;padding:22px 20px;color:#fff;background:linear-gradient(140deg,#3a5cff 0%,#2348d8 45%,#15277e 100%);box-shadow:0 22px 40px -18px rgba(35,72,216,.7);isolation:isolate}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:22px 22px;transform:perspective(400px) rotateX(55deg) scale(2) translateY(30%);transform-origin:50% 100%}
+.hero h2{font-size:clamp(25px,7vw,34px);max-width:58%;position:relative;z-index:2;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.hero p{margin:8px 0 0;max-width:55%;font-size:14px;opacity:.9;position:relative;z-index:2}
+.hero .cta{margin-top:14px;height:42px;padding:0 18px;border-radius:12px;background:var(--yel);color:#141a2e;font-weight:900;position:relative;z-index:2;box-shadow:0 6px 0 #c9971c}
+.hero .cta:active{transform:translateY(4px);box-shadow:0 2px 0 #c9971c}
+.scene{position:absolute;inset:0;perspective:700px;pointer-events:none}
+.fl{position:absolute;width:var(--s);transform:translate3d(calc(var(--px,0)*var(--d)*1px),calc(var(--py,0)*var(--d)*1px),0);transition:transform .25s ease-out}
+.fl svg{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 12px rgba(0,0,0,.35));animation:float var(--t,6s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r,0deg)) rotateY(0)}50%{transform:translateY(-12px) rotate(calc(var(--r,0deg) + 8deg)) rotateY(25deg)}}
+/* 3D kartochkalar */
+[hidden]{display:none!important}
+.pc{transform-style:preserve-3d;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;box-shadow:0 1px 0 var(--line),0 10px 24px -16px rgba(20,26,46,.35)}
+.pc.tilt{transition:transform .08s linear,box-shadow .2s;box-shadow:0 26px 40px -20px rgba(35,72,216,.55)}
+.pc:active{transform:perspective(800px) scale(.97)}
+.grid.anim .pc{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes rise{from{opacity:0;transform:perspective(800px) translateY(40px) rotateX(25deg) scale(.92)}}
+.pc .art{position:relative;overflow:hidden;transform:translateZ(14px)}
+.pc .art svg{animation:bob 4.5s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.45s);filter:drop-shadow(0 12px 10px rgba(20,26,46,.22))}
+.pc .art::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.6),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}
+.pc.tilt .art::after{opacity:1}
+.pc h3,.pc .price{transform:translateZ(8px)}
+.pc .add,.pc .qty{transform:translateZ(10px)}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+.chip{transition:transform .2s,background .2s}.chip:active{transform:scale(.94)}
+.chip.on{background:linear-gradient(135deg,#3a5cff,#2348d8);box-shadow:0 8px 16px -8px rgba(35,72,216,.8)}
+.banners{perspective:900px}
+.bn{transition:transform .15s linear;transform-style:preserve-3d;box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
+.bn svg{transform:translateZ(40px);animation:bob 5s ease-in-out infinite}
 </style>
+<section class="hero" id="hero">
+  <div class="scene" id="scene">
+    <div class="fl" style="--s:92px;right:4%;top:14px;--d:14;--r:-12deg;--t:6s"></div>
+    <div class="fl" style="--s:70px;right:30%;bottom:-6px;--d:24;--r:18deg;--t:7s;--dl:-2s"></div>
+    <div class="fl" style="--s:80px;right:-4%;bottom:6px;--d:32;--r:-24deg;--t:5.5s;--dl:-1s"></div>
+    <div class="fl" style="--s:54px;right:28%;top:8px;--d:40;--r:30deg;--t:6.5s;--dl:-3s"></div>
+  </div>
+  <h2>Maktab va ofis uchun hammasi</h2>
+  <p>Bugun buyurtma bering — tez va qulay yetkazamiz</p>
+  <button class="cta" data-cat="tolam">To'plamlarni ko'rish</button>
+</section>
 <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Daftar, ruchka, papka…" autocomplete="off"></label>
 <div class="banners" id="banners"></div>
 <div class="chips" id="chips"></div>
@@ -185,6 +259,16 @@ form{display:flex;flex-direction:column;gap:14px}
 .sh .art{aspect-ratio:16/10;border-radius:18px;display:grid;place-items:center}.sh .art svg{height:84%}
 .sh h3{font-size:22px;margin:14px 0 6px}.sh p{color:var(--mut);margin:0 0 10px}
 .specs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.specs span{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.sheet{backdrop-filter:blur(6px);animation:fade .25s}@keyframes fade{from{opacity:0}}
+.sh .art{perspective:600px;background-image:radial-gradient(circle at 50% 120%,rgba(0,0,0,.12),transparent 60%)}
+.sh .art svg{animation:spinIn .9s cubic-bezier(.2,.8,.2,1),sway 6s 1s ease-in-out infinite;filter:drop-shadow(0 22px 16px rgba(20,26,46,.3))}
+@keyframes spinIn{from{transform:rotateY(-160deg) scale(.5);opacity:0}}
+@keyframes sway{0%,100%{transform:rotateY(-14deg) translateY(0)}50%{transform:rotateY(14deg) translateY(-8px)}}
+nav.nav{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px)}
+.nav button svg{padding:3px 16px;box-sizing:content-box;border-radius:99px;transition:background .3s,transform .3s}
+.nav button.on svg{background:color-mix(in srgb,var(--blue) 16%,transparent);transform:translateY(-2px)}
+.done .ok{box-shadow:0 0 0 0 rgba(22,160,106,.5);animation:pop .5s cubic-bezier(.3,1.6,.5,1),pulse 2s .5s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 22px rgba(22,160,106,0)}100%{box-shadow:0 0 0 0 rgba(22,160,106,0)}}
 .shrow{display:flex;gap:10px;align-items:center}.shrow .qty{width:140px;flex:none}.shrow .big{flex:1}
 </style>
 <div class="sheet" id="sheet"><div class="sh" id="sh"></div></div>
@@ -294,12 +378,13 @@ function setQty(id,q){ if(q<=0) delete cart[id]; else cart[id]=Math.min(q,999); 
 function qtyCtl(p){ const q=cart[p.id]||0;
   return q ? `<div class="qty"><button data-m="${p.id}" aria-label="Kamaytirish">−</button><span>${q}</span><button data-p="${p.id}" aria-label="Ko'paytirish">+</button></div>`
            : `<button class="add" data-p="${p.id}">Savatga</button>`; }
-function renderGrid(){
+function renderGrid(anim){
   const q=$('#q').value.trim().toLowerCase(); const srt=$('#sort').value;
   let list=P.filter(p=>(cat==='all'||p.c===cat)&&(!q||p.n.toLowerCase().includes(q)));
   list.sort((a,b)=>srt==='cheap'?a.p-b.p:srt==='exp'?b.p-a.p:b.pop-a.pop);
   $('#catTitle').textContent = q ? `«${$('#q').value.trim()}» bo'yicha` : CATS.find(c=>c.id===cat).n;
-  $('#grid').innerHTML = list.length ? list.map(p=>`<article class="pc">
+  $('#grid').classList.toggle('anim',!!anim);
+  $('#grid').innerHTML = list.length ? list.map((p,i)=>`<article class="pc" style="--i:${Math.min(i,12)}">
     ${p.old?`<span class="sale">−${Math.round((1-p.p/p.old)*100)}%</span>`:''}
     <div class="art" data-open="${p.id}" style="background:${tint(p.col)}">${ART[p.a](p.col)}</div>
     <h3 data-open="${p.id}">${esc(p.n)}</h3>
@@ -349,7 +434,7 @@ function renderOrders(){
 }
 function renderAll(){
   const n=cartCount(); $('#badge').hidden=!n; $('#badge').textContent=n;
-  renderGrid(); if(cur==='cart') renderCart(); if(cur==='check') renderSum(); if($('#sheet').classList.contains('on')) openSheet(sheetId,true);
+  renderGrid(false); if(cur==='cart') renderCart(); if(cur==='check') renderSum(); if($('#sheet').classList.contains('on')) openSheet(sheetId,true);
   syncMain();
 }
 
@@ -426,11 +511,11 @@ async function submit(e){
     $('#openAdmin').onclick=ev=>{ if(inTg){ ev.preventDefault(); try{ tg.openTelegramLink(link); }catch(x){ location.href=link; } } };
   }
   try{ inTg&&tg.HapticFeedback.notificationOccurred('success'); }catch(x){}
-  go('done'); renderAll();
+  go('done'); renderAll(); confetti();
 }
 
 /* ================= ISHGA TUSHIRISH ================= */
-$('#shopName').textContent=CONFIG.shopName;
+$('#shopName').textContent=CONFIG.shopName; $('#spName').textContent=CONFIG.shopName;
 $('#banners').innerHTML=BANNERS.map(b=>`<button class="bn" data-cat="${b.go}" style="background:${b.bg};text-align:left"><span class="tag">${esc(b.tag)}</span><h2>${esc(b.t)}</h2><p>${esc(b.d)}</p>${ART[b.art](b.col)}</button>`).join('');
 $('#chips').innerHTML=CATS.map(c=>`<button class="chip ${c.id===cat?'on':''}" data-cat="${c.id}">${esc(c.n)}</button>`).join('');
 const prof=store.get('kt_profile',{}); $('#fName').value=prof.name||''; $('#fPhone').value=prof.phone||''; $('#fAddr').value=prof.addr||''; $('#fLand').value=prof.land||'';
@@ -452,11 +537,11 @@ if(inTg){
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-p],[data-m],[data-open],[data-go],[data-cat],[data-del],[data-pay],#clearCart,#copyCard,#toHome');
   if(!t) { if(e.target.id==='sheet') closeSheet(); return; }
-  if(t.dataset.p){ const id=+t.dataset.p; setQty(id,(cart[id]||0)+1); if(!(cart[id]>1)) toast("Savatga qo'shildi"); }
+  if(t.dataset.p){ const id=+t.dataset.p; if(!cart[id]) fly(t); setQty(id,(cart[id]||0)+1); if(!(cart[id]>1)) toast("Savatga qo'shildi"); }
   else if(t.dataset.m){ const id=+t.dataset.m; setQty(id,(cart[id]||0)-1); }
   else if(t.dataset.open) openSheet(+t.dataset.open);
   else if(t.dataset.go) go(t.dataset.go);
-  else if(t.dataset.cat){ cat=t.dataset.cat; $('#q').value=''; document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.cat===cat)); haptic(); renderGrid(); if(t.classList.contains('bn')) $('#chips').scrollIntoView({behavior:'smooth'}); }
+  else if(t.dataset.cat){ cat=t.dataset.cat; $('#q').value=''; document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.cat===cat)); haptic(); renderGrid(true); if(t.classList.contains('bn')||t.classList.contains('cta')) $('#chips').scrollIntoView({behavior:'smooth'}); }
   else if(t.dataset.del){ del=t.dataset.del; haptic(); renderCheck(); }
   else if(t.dataset.pay){ pay=t.dataset.pay; haptic(); renderCheck(); }
   else if(t.id==='clearCart'){ cart={}; store.set('kt_cart',cart); renderAll(); renderCart(); }
@@ -467,6 +552,52 @@ $('#q').addEventListener('input',renderGrid);
 $('#sort').addEventListener('change',renderGrid);
 $('#form').addEventListener('submit',submit);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&sheetId) closeSheet(); });
+
+/* ================= PREMIUM EFFEKTLAR ================= */
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// sahnadagi suzuvchi buyumlar
+[['daftar','#ffc83d'],['ruchka','#ff7a52'],['rangli',''],['qalam','#78e6a5']].forEach(([a,c],i)=>{ const el=document.querySelectorAll('#scene .fl')[i]; if(el) el.innerHTML=ART[a](c); });
+// parallaks: barmoq/sichqoncha va telefon egilishi
+function par(x,y){ const h=$('#hero'); if(h){ h.style.setProperty('--px',x.toFixed(2)); h.style.setProperty('--py',y.toFixed(2)); } }
+document.addEventListener('pointermove',e=>{ if(e.pointerType==='mouse') par(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5); },{passive:true});
+window.addEventListener('deviceorientation',e=>{ if(e.gamma==null) return; par(Math.max(-1,Math.min(1,e.gamma/30))*.5,Math.max(-1,Math.min(1,(e.beta-45)/30))*.5); },{passive:true});
+// 3D egiluvchi kartochkalar
+function tilt(card,x,y){ const r=card.getBoundingClientRect(); const px=(x-r.left)/r.width, py=(y-r.top)/r.height;
+  card.style.setProperty('--ry',((px-.5)*16).toFixed(1)+'deg'); card.style.setProperty('--rx',((.5-py)*14).toFixed(1)+'deg');
+  card.style.setProperty('--mx',(px*100).toFixed(0)+'%'); card.style.setProperty('--my',(py*100).toFixed(0)+'%'); card.classList.add('tilt'); }
+function untilt(card){ card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); card.classList.remove('tilt'); }
+const G=$('#grid');
+G.addEventListener('pointermove',e=>{ if(RM||e.pointerType!=='mouse') return; const c=e.target.closest('.pc'); if(c) tilt(c,e.clientX,e.clientY); });
+G.addEventListener('pointerdown',e=>{ if(RM) return; const c=e.target.closest('.pc'); if(c) tilt(c,e.clientX,e.clientY); });
+['pointerout','pointerup','pointercancel'].forEach(ev=>G.addEventListener(ev,e=>{ const c=e.target.closest('.pc'); if(c&&(ev!=='pointerout'||!c.contains(e.relatedTarget))) setTimeout(()=>untilt(c),ev==='pointerup'?180:0); }));
+// bannerlar: 3D aylanma (coverflow)
+const BN=$('#banners'); let bnRaf=0;
+function cover(){ bnRaf=0; const mid=BN.getBoundingClientRect().left+BN.clientWidth/2;
+  BN.querySelectorAll('.bn').forEach(b=>{ const r=b.getBoundingClientRect(); const d=Math.max(-1,Math.min(1,(r.left+r.width/2-mid)/r.width));
+    b.style.transform=`rotateY(${(-d*22).toFixed(1)}deg) scale(${(1-Math.abs(d)*.08).toFixed(3)})`; }); }
+if(!RM){ BN.addEventListener('scroll',()=>{ if(!bnRaf) bnRaf=requestAnimationFrame(cover); },{passive:true}); cover(); }
+let bnI=0; setInterval(()=>{ if(cur!=='home'||document.hidden) return; const items=BN.querySelectorAll('.bn'); bnI=(bnI+1)%items.length; BN.scrollTo({left:items[bnI].offsetLeft-BN.offsetLeft,behavior:RM?'auto':'smooth'}); },4500);
+// tugma to'lqini
+document.addEventListener('pointerdown',e=>{ const b=e.target.closest('.add,.big,.cta'); if(!b||RM) return; const r=b.getBoundingClientRect(), s=Math.max(r.width,r.height);
+  const sp=document.createElement('span'); sp.className='rip'; sp.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`; b.appendChild(sp); setTimeout(()=>sp.remove(),650); });
+// mahsulot savatga uchib boradi
+function fly(btn){ const badge=$('#badge'); const card=btn.closest('.pc,.sh'); const src=card&&card.querySelector('.art svg');
+  const bump=()=>{ badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump'); };
+  if(!src||RM||!src.getBoundingClientRect){ setTimeout(bump,50); return; }
+  const a=src.getBoundingClientRect(), navBtn=document.querySelector('.nav [data-go="cart"]').getBoundingClientRect();
+  const f=src.cloneNode(true); f.classList.add('flyer'); f.style.cssText+=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px;animation:none`; document.body.appendChild(f);
+  const dx=navBtn.left+navBtn.width/2-(a.left+a.width/2), dy=navBtn.top+navBtn.height/2-(a.top+a.height/2);
+  const an=f.animate([{transform:'translate(0,0) scale(1) rotate(0)',opacity:1},{transform:`translate(${dx*.45}px,${dy*.2-90}px) scale(.7) rotate(-25deg)`,opacity:1,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.12) rotate(-60deg)`,opacity:.6}],{duration:750,easing:'cubic-bezier(.4,0,.2,1)'});
+  an.onfinish=()=>{ f.remove(); bump(); }; }
+// konfetti
+function confetti(){ if(RM) return; const c=document.createElement('canvas'); c.id='confetti'; document.body.appendChild(c); const x=c.getContext('2d');
+  const W=c.width=innerWidth*devicePixelRatio, H=c.height=innerHeight*devicePixelRatio; const cols=['#2348d8','#ffc83d','#e8452c','#16a06a','#8b4fd8','#78e6a5'];
+  const ps=Array.from({length:150},()=>({x:W/2,y:H*.38,vx:(Math.random()-.5)*26*devicePixelRatio,vy:(-Math.random()*22-6)*devicePixelRatio,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.4,w:(6+Math.random()*7)*devicePixelRatio,c:cols[Math.random()*cols.length|0]}));
+  const t0=performance.now(); (function fr(t){ x.clearRect(0,0,W,H); ps.forEach(p=>{ p.vy+=.6*devicePixelRatio; p.vx*=.985; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr;
+    x.save(); x.translate(p.x,p.y); x.rotate(p.r); x.scale(1,Math.cos(p.r*3)); x.fillStyle=p.c; x.fillRect(-p.w/2,-p.w/3,p.w,p.w*.66); x.restore(); });
+    if(t-t0<2800) requestAnimationFrame(fr); else c.remove(); })(t0); }
+// ochilish ekrani
+setTimeout(()=>{ $('#splash').classList.add('off'); renderGrid(true); },RM?0:1400);
 renderAll();
 }
 </script>
