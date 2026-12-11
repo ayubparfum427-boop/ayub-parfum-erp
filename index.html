@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Telegram mini ilova: Xitoydan buyurtma berishni o‘rgatuvchi maktab. Uch tarif (O‘zim uchun, WeChat Mini, Premium) tepadan pastga kartalar ko‘rinishida, har tarif ichida video darslar va WeChat ta’minotchi kontaktlari bonus sifatida ochiladi. Alohida dasturlar, kargo (Xitoy, Turkiya, Germaniya, AQSH), reyslar, aloqa va admin panel. Qora, oltin va oq premium dizayn.">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 /* VOICE: hushyor, premium, ishonchli — oltin zargarlik qutisi kabi
    IDEA: qora baxmal ustidagi oltin plastinkalar — har bo‘lim bir zargarlik kartasi
@@ -138,6 +138,7 @@ main{padding:16px}
 
 <style>
 .hero{overflow:hidden;padding:20px 18px;min-height:210px;display:grid;grid-template-columns:minmax(0,1fr) 128px;align-items:center;gap:8px;background:radial-gradient(90% 120% at 100% 0,rgba(212,175,55,.22),transparent 55%),linear-gradient(160deg,#1c1912,#0b0b0a)}
+.logohero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;min-height:0;padding:22px 18px 20px}.logohero .stage3d{height:168px;width:100%;position:relative}.logohero .coin{width:140px;height:140px}.logohero .coin svg{width:104px;height:104px}.logohero .glow{width:190px;bottom:2px}.logohero h1{font-size:clamp(28px,8.5vw,36px);margin-top:4px}.logohero p{margin:8px 0 16px;max-width:300px}
 .hero h1{font-size:clamp(28px,8vw,36px)}.hero p{margin:8px 0 14px;color:var(--mut);font-size:14px}
 .stage3d{perspective:700px;height:128px;display:grid;place-items:center}
 .coin{width:112px;height:112px;position:relative;transform-style:preserve-3d;animation:spin 9s linear infinite}
@@ -650,8 +651,7 @@ VIEWS.home=()=>{
  const L=S.feat.progress&&S.user.last&&!isAdm()&&hasProg(S.user.last.cid)?S.user.last:null;
  const LP=L&&pById(L.cid),LL=LP&&LP.lessons.find(x=>x.id===L.lid);
  const resume=LL?`<div class="mt"><button class="card ct tilt" data-h="${on(()=>go({v:'lesson',cid:L.cid,lid:L.lid}))}"><div class="thumb">${ic('play','lg')}</div><span><b>Davom etish</b><small>${esc(LP.title)} · ${esc(LL.title)}</small></span>${ic('play')}</button></div>`:'';
- return`<section class="card hero tilt"><div><h1>Assalomu alaykum,<br><span class="gt">${esc(S.user.name)}</span></h1><p>${esc(S.brand.tag)} ${CG()?'Tariflar, video darslar va yuklaringiz — bitta ilovada.':'Tariflar, video darslar va bonuslar — bitta ilovada.'}</p><button class="btn gold" data-h="${on(()=>{seg.courses='list';tab('courses')})}">${ic('crown')} Tariflarni ko‘rish</button></div>
- <div class="stage3d"><div class="coin"><i class="f"><svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="#2a210c" opacity=".85"/></svg></i>${[1,2,3,4].map(z=>`<i style="--z:${5-z*2}"></i>`).join('')}<i class="b"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="#2a210c" opacity=".85"/></svg></i></div><div class="glow"></div></div></section>
+ return`<section class="card hero logohero tilt"><div class="stage3d"><div class="coin"><i class="f"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#2a210c" stroke-width="3" opacity=".8"/><path d="M33 52l12 11 15-20 15 20 12-11-5 30H38z" fill="#2a210c" opacity=".9"/><rect x="38" y="85" width="44" height="5" rx="2" fill="#2a210c" opacity=".9"/></svg></i>${[1,2,3,4].map(z=>`<i style="--z:${5-z*2}"></i>`).join('')}<i class="b"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#2a210c" stroke-width="3" opacity=".8"/><path d="M33 52l12 11 15-20 15 20 12-11-5 30H38z" fill="#2a210c" opacity=".9"/><rect x="38" y="85" width="44" height="5" rx="2" fill="#2a210c" opacity=".9"/></svg></i></div><div class="glow"></div></div><h1 class="gt">${esc(S.brand.name)}</h1><p>${esc(S.brand.tag)} ${CG()?'Tariflar, video darslar va yuklaringiz — bitta ilovada.':'Tariflar, video darslar va bonuslar — bitta ilovada.'}</p><button class="btn gold" data-h="${on(()=>{seg.courses='list';tab('courses')})}">${ic('crown')} Tariflarni ko‘rish</button></section>
  ${resume}
  ${isAdm()?`<div class="stats"><div class="stat"><b class="gt">${wait}</b><small>Kutilayotgan to‘lov</small></div><div class="stat"><b class="gt">${S.msgs.length}</b><small>Xabarlar</small></div>${CG()?`<div class="stat"><b class="gt">${S.parcels.filter(p=>!p.rdate).length}</b><small>Yo‘ldagi yuk</small></div>`:`<div class="stat"><b class="gt">${(S.users||[]).length}</b><small>Mijozlar</small></div>`}</div>`:''}
  <div class="tiles">
@@ -1064,7 +1064,7 @@ VIEWS.settings=()=>{
  if(isAdm())return adminHome();
  after.push(()=>{const f=$('#pf');if(f){const pp=$('#pph');pp.oninput=()=>{pp.value=fmtPh(pp.value.replace(/\D/g,'').slice(0,9))};f.onsubmit=e=>{e.preventDefault();const n=$('#pn').value.trim();if(n.length>1)S.user.name=n;const d=pp.value.replace(/\D/g,'');if(d.length===9)S.user.phone='+998 '+fmtPh(d);{const pc=$('#pc');if(pc)S.user.cargo=pc.value.trim().toUpperCase()}const u=S.users.find(x=>x.id===S.user.id);if(u){u.name=S.user.name;u.phone=S.user.phone}save();render();toast('Saqlandi')}}});
  return`<div class="sec" style="margin-top:4px"><h2>Profil</h2></div>
- <form id="pf" class="card ff"><label class="fl"><span>Ism</span><input id="pn" value="${esc(S.user.name)}"></label><label class="fl"><span>Telefon</span><span class="ph-in"><b>+998</b><input id="pph" inputmode="tel" maxlength="12" value="${esc(String(S.user.phone||'').replace(/^\+998\s?/,''))}"></span></label>${CG()?`<label class="fl"><span>Kargo ID</span><input id="pc" value="${esc(S.user.cargo)}" placeholder="AK-1024"></label>`:''}<div class="row sm mut">${ic('user','sm')} Telegram ID: ${esc(S.user.id)} · versiya 12.12-server</div><button class="btn gold w" type="submit">${ic('check','dk')} Saqlash</button></form>
+ <form id="pf" class="card ff"><label class="fl"><span>Ism</span><input id="pn" value="${esc(S.user.name)}"></label><label class="fl"><span>Telefon</span><span class="ph-in"><b>+998</b><input id="pph" inputmode="tel" maxlength="12" value="${esc(String(S.user.phone||'').replace(/^\+998\s?/,''))}"></span></label>${CG()?`<label class="fl"><span>Kargo ID</span><input id="pc" value="${esc(S.user.cargo)}" placeholder="AK-1024"></label>`:''}<div class="row sm mut">${ic('user','sm')} Telegram ID: ${esc(S.user.id)} · versiya 12.12-tez</div><button class="btn gold w" type="submit">${ic('check','dk')} Saqlash</button></form>
  <div class="sec"><h2>Mening xaridlarim</h2></div>
  ${myOrders().map(o=>{const t=o.kind==='tariff'?tById(o.ref):pById(o.ref);const nm=t?(o.kind==='tariff'?t.name+' '+t.sub:t.title):'Buyurtma';return`<div class="ali">${ic('book')}<span class="t"><b>${esc(nm)}</b><small>${o.kind==='tariff'?'Tarif':'Dastur'} · ${fd(o.date)} · kod ${esc(o.code||'—')}${o.status==='no'&&o.reason?'<br>Sabab: '+esc(o.reason):''}</small></span>${o.status==='ok'?'<span class="badge ok">Faol</span>':o.status==='wait'?'<span class="badge w">Tekshirilmoqda</span>':'<span class="badge bad">Rad etildi</span>'}</div>`}).join('<div style="height:8px"></div>')||'<p class="empty">Xaridlar yo‘q</p>'}
  ${inviteBox()}
@@ -1283,7 +1283,7 @@ function applyBoot(r){
  if(r.config){PUBK.forEach(k=>{if(r.config[k]!==undefined)S[k]=r.config[k]});fill()}
  const m=r.me||{};
  S.user=Object.assign(S.user||{},{id:m.id,name:m.name||r.tgName||'',phone:m.phone||'',reg:!!(m.name&&m.phone)||!!r.admin,done:m.done||{},last:m.last||null});
- S.orders=r.orders||[];S.notes=r.notes||[];S.contacts=[];
+ S.orders=r.orders||[];S.notes=r.notes||[];S.contacts=[];S.srvOk=true;S.srvAdm=!!r.admin;
  if(r.admin){S.users=r.users||[];S.msgs=r.msgs||[];S.admin=S.admin||{};S.admin.ids=r.adminIds||'';S.admin.pin='';}
  else{S.users=[Object.assign({devices:[],coupons:[],grants:[]},m)].concat(r.invited||[]);S.msgs=[]}
  const u=S.users.find(x=>x.id===S.user.id);if(u)u.refBy=u.refBy||m.refBy||'';
@@ -1375,8 +1375,9 @@ if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#070707');tg.setBackgroundC
 $('#spName').textContent=S.brand.name;$('#spTag').textContent=S.brand.tag;
 ensureContacts();applyOwnerContent();applyOwnerV3();applyContactsV4();applyContactPacks();applyContactNest();
 const startApp=()=>{render();trackOpen()};
-if(SRV){$('#view').innerHTML='<p class="empty" style="margin-top:40vh">Yuklanmoqda…</p>';srvBoot().then(()=>{if(SRVERR)toast(SRVERR);startApp();setInterval(()=>{if(!document.hidden&&!$('#sheet').classList.contains('open')&&!/lesson|a-/.test(JSON.stringify(R.stack[R.stack.length-1]||'')))srvRefresh()},120000)},()=>startApp())}else startApp();
-setTimeout(()=>$('#splash').classList.add('hide'),matchMedia('(prefers-reduced-motion: reduce)').matches?200:2100);
+if(SRV&&S.srvOk&&S.user&&S.user.id){SA=!!S.srvAdm;startApp();srvBoot().then(()=>{if(SRVERR)toast(SRVERR);if(!$('#sheet').classList.contains('open'))render();setInterval(()=>{if(!document.hidden&&!$('#sheet').classList.contains('open')&&!/lesson|a-/.test(JSON.stringify(R.stack[R.stack.length-1]||'')))srvRefresh()},120000)},()=>{})}
+else if(SRV){$('#view').innerHTML='<p class="empty" style="margin-top:40vh">Yuklanmoqda…</p>';srvBoot().then(()=>{if(SRVERR)toast(SRVERR);startApp();setInterval(()=>{if(!document.hidden&&!$('#sheet').classList.contains('open')&&!/lesson|a-/.test(JSON.stringify(R.stack[R.stack.length-1]||'')))srvRefresh()},120000)},()=>startApp())}else startApp();
+setTimeout(()=>$('#splash').classList.add('hide'),matchMedia('(prefers-reduced-motion: reduce)').matches?200:1500);
 }
 </script>
 </body>
