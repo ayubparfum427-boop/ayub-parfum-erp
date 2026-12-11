@@ -14,9 +14,9 @@ module.exports = async (req, res) => {
     });
   }
   const hook = await tg('setWebhook', {
-    url: APP + '/api/webhook',
-    secret_token: process.env.DM_WEBHOOK_SECRET,
-    allowed_updates: ['message'],
+    url: 'https://vpzhlmpsxoxaumtsvroy.supabase.co/functions/v1/dm-api',
+    secret_token: process.env.DM_SB_WEBHOOK || (req.query && req.query.wh) || '',
+    allowed_updates: ['message', 'callback_query'],
     drop_pending_updates: true,
   });
   const menu = await tg('setChatMenuButton', { menu_button: { type: 'web_app', text: 'Ochish', web_app: { url: APP } } });
