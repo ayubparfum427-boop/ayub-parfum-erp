@@ -721,7 +721,7 @@ function bonusCard(b){
  const kind=b.kind||'contacts';
  if(!hasBonus(b.id)){const ts=S.tariffs.filter(t=>(t.bonuses||[]).includes(b.id)).map(t=>t.name).join(', ');return`<div class="card tilt"><div class="row" style="flex-wrap:nowrap">${ic('lock','lg')}<div style="flex:1"><b>${esc(b.name)}</b><br><small class="mut">${esc(b.desc||'')}</small></div></div><div class="mt"><span class="badge">${ic('lock','sm')} ${ts?esc(ts)+' tarifida':'Tarif bilan ochiladi'}</span></div></div>`}
  const head=`<div class="row" style="flex-wrap:nowrap">${ic(BKI[kind]||'gift','lg')}<div style="flex:1"><b>${esc(b.name)}</b><br><small class="mut">${esc(b.desc||'')}</small></div><span class="badge ok">Ochiq</span></div>`;
- if(kind==='contacts'){const n=S.contacts.filter(c=>c.bonus===b.id).length;return`<div class="card tilt">${head}<button class="btn gold w mt" data-h="${on(()=>go({v:'bonuspack',id:b.id}))}">${ic('qr')} Kontaktlarni ochish (${n})</button></div>`}
+ if(kind==='contacts'){const n=S.contacts.filter(c=>c.bonus===b.id).length;return`<div class="card tilt">${head}<button class="btn gold w mt" data-h="${on(()=>go({v:'bonuspack',id:b.id}))}">${ic('qr')} Kontaktlarni ochish${isAdm()?' ('+n+')':''}</button></div>`}
  if(kind==='info')return`<div class="card tilt">${head}${b.body?`<div class="binfo">${esc(b.body)}</div>`:''}${b.url?`<div class="mt">${lnk(b.url,ic('globe')+' Havolani ochish','btn gold w')}</div>`:''}</div>`;
  if(kind==='coupon'){const n=(me().coupons||[]).filter(c=>!c.used).length;return`<div class="card tilt">${head}<p class="note">${+b.percent||10}% chegirma. Hisobingizdagi faol kuponlar: ${n} ta. Kupon keyingi xaridda avtomatik qo‘llanadi.</p></div>`}
  if(kind==='program'){const ps=(b.programs||[]).map(pById).filter(Boolean);return`<div class="card tilt">${head}</div><div style="height:8px"></div>`+(ps.map(progCard).join('')||'<p class="empty">Dastur biriktirilmagan</p>')}
@@ -948,6 +948,23 @@ function applyContactsV4(){
  });
  save();
 }
+function applyContactPacks(){
+ if(S.contactPacks)return;S.contactPacks=true;
+ const add=b=>{if(!S.bonuses.find(x=>x.id===b.id))S.bonuses.push(Object.assign({kind:'contacts',desc:'',body:'',url:'',percent:0,programs:[]},b))};
+ add({id:'bc1',name:'4 000+ WeChat kontakt',level:1,desc:'«O‘zim uchun» tarifi uchun alohida ta’minotchilar bazasi: WeChat ID, QR kod va rasmlar'});
+ add({id:'bc2',name:'7 000+ WeChat kontakt',level:2,desc:'«WeChat Mini» tarifi uchun alohida ta’minotchilar bazasi: WeChat ID, QR kod va rasmlar'});
+ add({id:'bc3',name:'10 000+ WeChat kontakt',level:3,desc:'«Premium» tarifi uchun alohida ta’minotchilar bazasi: WeChat ID, QR kod va rasmlar'});
+ S.contacts.forEach(c=>{
+  const m=/^WX-(\d+)$/.exec(c.id),n=m?+m[1]-1001:-1;
+  if(c.bonus==='b1'||c.bonus==='b2'){c.bonus=(n>=0&&n<12)?['bc1','bc2','bc3'][Math.floor(n/4)]:(c.bonus==='b1'?'bc1':'bc3')}
+ });
+ S.bonuses=S.bonuses.filter(b=>b.id!=='b1'&&b.id!=='b2');
+ const set=(id,fn)=>{const t=S.tariffs.find(x=>x.id===id);if(!t)return;t.bonuses=(t.bonuses||[]).filter(x=>x!=='b1'&&x!=='b2'&&x!=='bc1'&&x!=='bc2'&&x!=='bc3');fn(t)};
+ set('t1',t=>{t.bonuses.unshift('bc1');t.items=(t.items||[]).filter(x=>!/WeChat kontakt/.test(x));t.items.push('4 000+ WeChat kontakt (ID, QR kod, rasm)')});
+ set('t2',t=>{t.bonuses.unshift('bc2');t.items=(t.items||[]).filter(x=>!/150 ta ID|WeChat kontakt/.test(x));t.items.splice(Math.min(2,t.items.length),0,'7 000+ WeChat kontakt (ID, QR kod, rasm)')});
+ set('t3',t=>{t.bonuses.unshift('bc3');t.items=(t.items||[]).filter(x=>!/5 000\+|WeChat kontakt/.test(x));t.items.splice(Math.min(2,t.items.length),0,'10 000+ WeChat kontakt (ID, QR kod, rasm)')});
+ save();
+}
 function ensureContacts(){
  if(S.contactSeed)return;S.contactSeed=true;
  S.contacts.forEach(c=>{
@@ -960,15 +977,17 @@ function ensureContacts(){
 }
 function contactThumb(c){return`<div class="thumb">${c.photos&&c.photos[0]?`<img src="${esc(c.photos[0])}" alt="">`:`<span class="gt">${esc((c.name||'?').slice(0,1))}</span>`}</div>`}
 function bonusView(pack){
- const list=S.contacts.filter(c=>(!pack||c.bonus===pack)&&(seg.cat==='all'||c.cat===seg.cat)&&(!seg.q||(c.id+' '+c.name+' '+c.cat+' '+c.wechat).toLowerCase().includes(seg.q.toLowerCase())));
- after.push(()=>{const q=$('#q');if(q){q.oninput=()=>{seg.q=q.value;const p=q.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}}});
+ const all=S.contacts.filter(c=>(!pack||c.bonus===pack)&&hasBonus(c.bonus)&&(seg.cat==='all'||c.cat===seg.cat)&&(!seg.q||(c.id+' '+c.name+' '+c.cat+' '+c.wechat).toLowerCase().includes(seg.q.toLowerCase())));
+ const lim=seg.cn||40;const list=all.slice(0,lim);
+ after.push(()=>{const q=$('#q');if(q){q.oninput=()=>{seg.q=q.value;seg.cn=40;const p=q.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}}});
  const hasC=S.bonuses.some(b=>(b.kind||'contacts')==='contacts');
  const head=pack?'':(S.bonuses.map(bonusCard).join('<div style="height:10px"></div>')||'<p class="empty">Bonus yo‘q</p>');
  if(!pack&&!hasC)return head;
  return head+(pack?'':sec('WeChat kontaktlar bazasi'))+`<div class="row" style="flex-wrap:nowrap"><input id="q" class="inp" placeholder="ID, nom yoki WeChat" value="${esc(seg.q)}" aria-label="Qidirish"><button class="icb" style="width:48px;height:48px" data-h="${on(scanQR)}" aria-label="QR skaner">${ic('scan')}</button></div>
- <div class="chips mt">${[['all','Barchasi'],...S.cats.map(c=>[c,c])].map(([k,l])=>`<span class="chip ${seg.cat===k?'on':''}" data-h="${on(()=>{seg.cat=k;render()})}">${esc(l)}</span>`).join('')}</div>
- ${list.map(c=>{const open=hasBonus(c.bonus);return`<button class="card ct tilt ${open?'':'lk'}" data-h="${on(()=>openContact(c))}">${contactThumb(c)}<span><b>${esc(c.name)}</b><small>${esc(c.id)} · ${esc(c.cat)}</small><br><small>${open?esc((c.sells&&c.sells.length?c.sells.slice(0,3).join(' · '):c.desc||'')).slice(0,70):'Bonus tarif bilan ochiladi'}</small></span>${ic(open?'qr':'lock')}</button>`}).join('')||'<p class="empty">Hech narsa topilmadi</p>'}
- <p class="note">Namuna: ${S.contacts.length} ta kontakt ko‘rsatilgan — to‘liq bazani admin panelda ro‘yxat orqali bir yo‘la yuklash mumkin.</p>`;
+ <div class="chips mt">${[['all','Barchasi'],...S.cats.map(c=>[c,c])].map(([k,l])=>`<span class="chip ${seg.cat===k?'on':''}" data-h="${on(()=>{seg.cat=k;seg.cn=40;render()})}">${esc(l)}</span>`).join('')}</div>
+ ${list.map(c=>{const open=true;return`<button class="card ct tilt ${open?'':'lk'}" data-h="${on(()=>openContact(c))}">${contactThumb(c)}<span><b>${esc(c.name)}</b><small>${esc(c.id)} · ${esc(c.cat)}</small><br><small>${open?esc((c.sells&&c.sells.length?c.sells.slice(0,3).join(' · '):c.desc||'')).slice(0,70):'Bonus tarif bilan ochiladi'}</small></span>${ic(open?'qr':'lock')}</button>`}).join('')||`<p class="empty">${S.bonuses.some(b=>(b.kind||'contacts')==='contacts'&&hasBonus(b.id))?'Hech narsa topilmadi':'Kontaktlar tarifingiz bilan ochiladi. Tariflar bo‘limidan tanlang.'}</p>`}
+ ${all.length>lim?`<button class="btn w mt" data-h="${on(()=>{seg.cn=lim+40;render()})}">Yana ko‘rsatish (${all.length-lim} ta qoldi)</button>`:''}
+ ${isAdm()?`<p class="note">Admin ko‘rinishi: ${S.contacts.length} ta kontakt bazada. To‘liq bazani admin panelda ro‘yxat orqali yuklang.</p>`:''}`;
 }
 function openContact(c){
  if(!hasBonus(c.bonus)){sheet(shHead('Yopiq kontakt')+`<div class="card" style="text-align:center">${ic('lock','lg')}<p>Bu do‘kon <b class="gt">${esc(bName(c.bonus))}</b> bonusiga kiradi. Ushbu bonus bor tarifni sotib oling.</p><button class="btn gold w" data-h="${on(()=>{closeSheet();seg.courses='list';tab('courses')})}">${ic('crown')} Tariflarni ko‘rish</button></div>`);return}
@@ -1028,7 +1047,7 @@ VIEWS.settings=()=>{
  if(isAdm())return adminHome();
  after.push(()=>{const f=$('#pf');if(f){const pp=$('#pph');pp.oninput=()=>{pp.value=fmtPh(pp.value.replace(/\D/g,'').slice(0,9))};f.onsubmit=e=>{e.preventDefault();const n=$('#pn').value.trim();if(n.length>1)S.user.name=n;const d=pp.value.replace(/\D/g,'');if(d.length===9)S.user.phone='+998 '+fmtPh(d);{const pc=$('#pc');if(pc)S.user.cargo=pc.value.trim().toUpperCase()}const u=S.users.find(x=>x.id===S.user.id);if(u){u.name=S.user.name;u.phone=S.user.phone}save();render();toast('Saqlandi')}}});
  return`<div class="sec" style="margin-top:4px"><h2>Profil</h2></div>
- <form id="pf" class="card ff"><label class="fl"><span>Ism</span><input id="pn" value="${esc(S.user.name)}"></label><label class="fl"><span>Telefon</span><span class="ph-in"><b>+998</b><input id="pph" inputmode="tel" maxlength="12" value="${esc(String(S.user.phone||'').replace(/^\+998\s?/,''))}"></span></label>${CG()?`<label class="fl"><span>Kargo ID</span><input id="pc" value="${esc(S.user.cargo)}" placeholder="AK-1024"></label>`:''}<div class="row sm mut">${ic('user','sm')} Telegram ID: ${esc(S.user.id)} · versiya 11.12-22:10</div><button class="btn gold w" type="submit">${ic('check','dk')} Saqlash</button></form>
+ <form id="pf" class="card ff"><label class="fl"><span>Ism</span><input id="pn" value="${esc(S.user.name)}"></label><label class="fl"><span>Telefon</span><span class="ph-in"><b>+998</b><input id="pph" inputmode="tel" maxlength="12" value="${esc(String(S.user.phone||'').replace(/^\+998\s?/,''))}"></span></label>${CG()?`<label class="fl"><span>Kargo ID</span><input id="pc" value="${esc(S.user.cargo)}" placeholder="AK-1024"></label>`:''}<div class="row sm mut">${ic('user','sm')} Telegram ID: ${esc(S.user.id)} · versiya 11.12-22:40</div><button class="btn gold w" type="submit">${ic('check','dk')} Saqlash</button></form>
  <div class="sec"><h2>Mening xaridlarim</h2></div>
  ${myOrders().map(o=>{const t=o.kind==='tariff'?tById(o.ref):pById(o.ref);const nm=t?(o.kind==='tariff'?t.name+' '+t.sub:t.title):'Buyurtma';return`<div class="ali">${ic('book')}<span class="t"><b>${esc(nm)}</b><small>${o.kind==='tariff'?'Tarif':'Dastur'} · ${fd(o.date)} · kod ${esc(o.code||'—')}${o.status==='no'&&o.reason?'<br>Sabab: '+esc(o.reason):''}</small></span>${o.status==='ok'?'<span class="badge ok">Faol</span>':o.status==='wait'?'<span class="badge w">Tekshirilmoqda</span>':'<span class="badge bad">Rad etildi</span>'}</div>`}).join('<div style="height:8px"></div>')||'<p class="empty">Xaridlar yo‘q</p>'}
  ${inviteBox()}
@@ -1057,7 +1076,7 @@ function adminHome(){
  <div class="amenu mt">${M.filter(m=>CG()||!['a-countries','a-flights','a-parcels'].includes(m[0])).map(m=>tileB(m[1],m[2],m[3],()=>go({v:m[0]}))).join('')}</div>
  <div class="row g mt"><button class="btn" style="flex:1" data-h="${on(()=>{role='client';tab('home')})}">${ic('exit')} Mijoz rejimi</button><button class="btn danger" data-h="${on(resetDemo)}">${ic('trash')} Demo’ni tiklash</button></div>`;
 }
-let rs=0;function resetDemo(){if(Date.now()-rs>3000){rs=Date.now();toast('Tasdiqlash uchun yana bir marta bosing');return}S=seed();fill();ensureContacts();applyOwnerContent();applyOwnerV3();applyContactsV4();save();role='client';tab('home');toast('Namuna ma’lumotlar tiklandi')}
+let rs=0;function resetDemo(){if(Date.now()-rs>3000){rs=Date.now();toast('Tasdiqlash uchun yana bir marta bosing');return}S=seed();fill();ensureContacts();applyOwnerContent();applyOwnerV3();applyContactsV4();applyContactPacks();save();role='client';tab('home');toast('Namuna ma’lumotlar tiklandi')}
 const BONUS_O=()=>S.bonuses.map(b=>[b.id,b.name]);
 const COUNTRY_O=()=>S.countries.map(c=>[c.code,c.name]);
 const STAGE_O=()=>S.stages.map((s,i)=>[i,s]);
@@ -1157,17 +1176,21 @@ VIEWS['a-program']=({id})=>{
 VIEWS['a-bonuses']=()=>backBtn('Bonuslar')+alist(S.bonuses,b=>({t:b.name,s:(BK[b.kind]||'')+(b.kind==='contacts'?' · '+S.contacts.filter(c=>c.bonus===b.id).length+' ta kontakt':'')+(b.kind==='coupon'?' · '+(+b.percent||0)+'%':'')+' · '+S.tariffs.filter(t=>(t.bonuses||[]).includes(b.id)).length+' tarifda',img:`<span class="pgi" style="width:44px">${ic(BKI[b.kind]||'gift','sm')}</span>`}),BONUS_FIELDS,newBonus,'Bonus',x=>form('Bonus',BONUS_FIELDS(),x,o=>Object.assign(x,o),()=>{S.bonuses.splice(S.bonuses.indexOf(x),1);S.tariffs.forEach(t=>{t.bonuses=(t.bonuses||[]).filter(b=>b!==x.id)})}))+`<p class="note">Cheksiz bonus yarating: kontaktlar paketi, qo‘shimcha video dasturlar, qo‘llanma yoki havola, chegirma kuponi. Tarifga biriktirish: Tariflar → tarif → Bonus qo‘shish. Kontaktlar «WeChat kontaktlar» bo‘limida qo‘shiladi.</p>`;
 VIEWS['a-contacts']=()=>{
  const F=()=>[{k:'id',l:'ID',req:1},{k:'name',l:'Do‘kon nomi',req:1},{k:'cat',l:'Toifa',t:'select',o:S.cats.map(c=>[c,c])},{k:'wechat',l:'WeChat ID'},{k:'bonus',l:'Qaysi paketda',t:'select',o:S.bonuses.filter(b=>(b.kind||'contacts')==='contacts').map(b=>[b.id,b.name])},{k:'sells',l:'Nima sotadi (mahsulotlar)',t:'lines'},{k:'desc',l:'Qisqacha tavsif',t:'textarea'},{k:'city',l:'Shahar / bozor',ph:'Yiwu, Guangzhou...'},{k:'minOrder',l:'Minimal buyurtma',ph:'masalan: 10 dona'},{k:'qr',l:'WeChat QR kod rasmi',t:'image',max:700},{k:'photos',l:'Do‘kon va mahsulot rasmlari',t:'images'}];
- return backBtn('WeChat kontaktlar')+`<button class="btn gold w" data-h="${on(importSheet)}">${ic('upload','dk')} Ro‘yxatdan ommaviy yuklash</button><div style="height:12px"></div>`+alist(S.contacts,c=>({t:c.name,s:c.id+' · '+c.cat+' · '+bName(c.bonus),img:contactThumb(c).replace('class="thumb"','class="thumb" style="width:44px;height:44px;font-size:18px"'),b:c.qr?ic('qr','sm'):''}),F,()=>({id:'WX-'+(1001+S.contacts.length),name:'',cat:S.cats[0]||'',wechat:'',bonus:((S.bonuses.find(b=>(b.kind||'contacts')==='contacts'))||{}).id||'',desc:'',sells:[],city:'',minOrder:'',qr:'',photos:[]}),'Kontakt');
+ const cq=(seg.acq||'').toLowerCase();const V=S.contacts.filter(c=>(!seg.apk||c.bonus===seg.apk)&&(!cq||(c.id+' '+c.name+' '+c.wechat).toLowerCase().includes(cq))).slice(0,100);V.push=o=>S.contacts.push(o);V.splice=(i,k)=>{const o=V[i];S.contacts.splice(S.contacts.indexOf(o),k);return Array.prototype.splice.call(V,i,k)};
+ after.push(()=>{const q=$('#acq');if(q)q.oninput=()=>{seg.acq=q.value;const p=q.selectionStart;render();const n=$('#acq');n.focus();n.setSelectionRange(p,p)}});
+ const CB=S.bonuses.filter(b=>(b.kind||'contacts')==='contacts');
+ return backBtn('WeChat kontaktlar')+`<div class="stats">${CB.map(b=>`<div class="stat"><b class="gt">${S.contacts.filter(c=>c.bonus===b.id).length}</b><small>${esc(b.name.replace(' WeChat kontakt',''))}</small></div>`).join('')}</div><div class="chips mt">${[['','Barchasi'],...CB.map(b=>[b.id,b.name])].map(([k,l])=>`<span class="chip ${(seg.apk||'')===k?'on':''}" data-h="${on(()=>{seg.apk=k;render()})}">${esc(l)}</span>`).join('')}</div><input id="acq" class="inp" placeholder="ID, nom yoki WeChat" value="${esc(seg.acq||'')}" aria-label="Qidirish"><div style="height:10px"></div><button class="btn gold w" data-h="${on(importSheet)}">${ic('upload','dk')} Ro‘yxatdan ommaviy yuklash</button><div style="height:12px"></div>`+(S.contacts.length>100?'<p class="note">Birinchi 100 ta ko‘rsatilgan — qidiruv yoki paket tanlang.</p>':'')+alist(V,c=>({t:c.name,s:c.id+' · '+c.cat+' · '+bName(c.bonus),img:contactThumb(c).replace('class="thumb"','class="thumb" style="width:44px;height:44px;font-size:18px"'),b:c.qr?ic('qr','sm'):''}),F,()=>({id:'WX-'+(1001+S.contacts.length),name:'',cat:S.cats[0]||'',wechat:'',bonus:((S.bonuses.find(b=>(b.kind||'contacts')==='contacts'))||{}).id||'',desc:'',sells:[],city:'',minOrder:'',qr:'',photos:[]}),'Kontakt');
 };
 function importSheet(){
- sheet(shHead('Ommaviy yuklash')+`<p class="mut sm" style="margin-top:-4px">Har qatorda: <b>ID; Nomi; Toifa; WeChat; Tavsif; Paket</b><br>Paket ustuniga 1000 yoki 5000 yozing. Excel’dan nusxalab qo‘yish mumkin (tab bilan ajratilgan ham bo‘ladi).</p>
- <form id="imf" class="ff"><textarea id="imt" class="inp" rows="8" placeholder="WX-2001; Yiwu o‘yinchoqlar; Aksessuar; yiwu_toys; Bolalar o‘yinchoqlari; 5000"></textarea><button class="btn gold w" type="submit">${ic('upload','dk')} Yuklash</button></form>`);
+ sheet(shHead('Ommaviy yuklash')+`<p class="mut sm" style="margin-top:-4px">Har qatorda: <b>ID; Nomi; Toifa; WeChat; Tavsif; Paket</b><br>Paket ustuniga <b>4000</b> (O‘zim uchun), <b>7000</b> (WeChat Mini) yoki <b>10000</b> (Premium) yozing. Excel’dan nusxalab qo‘yish mumkin (tab bilan ajratilgan ham bo‘ladi).</p>
+ <form id="imf" class="ff"><textarea id="imt" class="inp" rows="8" placeholder="WX-2001; Yiwu o‘yinchoqlar; Aksessuar; yiwu_toys; Bolalar o‘yinchoqlari; 4000"></textarea><button class="btn gold w" type="submit">${ic('upload','dk')} Yuklash</button></form>`);
  $('#imf').onsubmit=e=>{e.preventDefault();let n=0;
+  const CB=S.bonuses.filter(x=>(x.kind||'contacts')==='contacts');const dg=x=>String(x||'').replace(/\D/g,'');const idx=new Map(S.contacts.map(c=>[c.id,c]));const cs=new Set(S.cats);
   $('#imt').value.split('\n').forEach(line=>{const p=line.split(/;|\t/).map(s=>s.trim());if(p.length<2||!p[0])return;
-   const pk=p[5]||'';const CB=S.bonuses.filter(x=>(x.kind||'contacts')==='contacts');const b=CB.find(x=>pk&&x.name.includes(pk))||CB[0]||{};
-   if(p[2]&&!S.cats.includes(p[2]))S.cats.push(p[2]);
-   const ex=S.contacts.find(c=>c.id===p[0]);const o={id:p[0],name:p[1],cat:p[2]||S.cats[0]||'',wechat:p[3]||'',desc:p[4]||'',sells:String(p[4]||'').split(/,/).map(x=>x.trim()).filter(Boolean),city:ex?ex.city:'',minOrder:ex?ex.minOrder:'',bonus:b.id||'',qr:ex?ex.qr:'',photos:ex?ex.photos:[]};
-   if(ex)Object.assign(ex,o);else S.contacts.push(o);n++});
+   const pk=dg(p[5]);const b=CB.find(x=>pk&&dg(x.name).startsWith(pk))||CB.find(x=>x.id===p[5])||CB[0]||{};
+   if(p[2]&&!cs.has(p[2])){cs.add(p[2]);S.cats.push(p[2])}
+   const ex=idx.get(p[0]);const o={id:p[0],name:p[1],cat:p[2]||S.cats[0]||'',wechat:p[3]||'',desc:p[4]||'',sells:String(p[4]||'').split(/,/).map(x=>x.trim()).filter(Boolean),city:ex?ex.city:'',minOrder:ex?ex.minOrder:'',bonus:b.id||'',qr:ex?ex.qr:'',photos:ex?ex.photos:[]};
+   if(ex)Object.assign(ex,o);else{S.contacts.push(o);idx.set(o.id,o)}n++});
   save();closeSheet();render();toast(n+' ta kontakt yuklandi')};
 }
 VIEWS['a-countries']=()=>backBtn('Kargo davlatlar')+`<div class="card" style="margin-bottom:12px"><div class="row sp"><span><small class="mut">«ID olish» bot havolasi</small><br><b>${esc(S.cargo.bot)}</b></span><button class="icb" data-h="${on(()=>form('ID olish boti',[{k:'bot',l:'Bot havolasi',ph:'https://t.me/...'}],S.cargo,o=>Object.assign(S.cargo,o)))}" aria-label="Tahrirlash">${ic('edit','sm')}</button></div></div>`+
@@ -1221,7 +1244,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 /* ---------- Ishga tushirish ---------- */
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#070707');tg.setBackgroundColor('#070707');tg.disableVerticalSwipes&&tg.disableVerticalSwipes();tg.BackButton.onClick(()=>{if($('#sheet').classList.contains('open'))closeSheet();else back()});const u=tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u){S.user.id=String(u.id);if(!S.user.name)S.user.name=u.first_name||'';save()}}catch(e){}}
 $('#spName').textContent=S.brand.name;$('#spTag').textContent=S.brand.tag;
-ensureContacts();applyOwnerContent();applyOwnerV3();applyContactsV4();render();trackOpen();
+ensureContacts();applyOwnerContent();applyOwnerV3();applyContactsV4();applyContactPacks();render();trackOpen();
 setTimeout(()=>$('#splash').classList.add('hide'),matchMedia('(prefers-reduced-motion: reduce)').matches?200:2100);
 }
 </script>
