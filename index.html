@@ -702,7 +702,7 @@ function tariffCard(t){
   <div class="tf-top">${ic('crown','lg '+(dk?'':'br'))}<h3>${esc(t.name)}</h3><span class="sub">${esc(t.sub)}</span></div>
   <p class="slg">${esc(t.slogan)}</p>
   <div class="tpill"><span class="pv">${esc(t.price)}</span>${t.unit?`<small>${esc(t.unit)}</small>`:''}${t.old?`<s>${esc(t.old)}</s>`:''}</div>
-  ${t.badge?`<div class="tbadge">${ic('star','sm')} ${esc(t.badge)}</div>`:''}
+  ${t.badge?`<div class="tbadge">${ic('star','sm')} ${esc(/^\d+ ta dastur/.test(t.badge)?(t.programs||[]).length+t.badge.replace(/^\d+/,''):t.badge)}</div>`:''}
   ${dk?'':'<b class="mv">MAVZULAR:</b>'}
   <ul class="tl2">${(t.items||[]).map(x=>`<li><span class="ib2">${ic(iconFor(x),'sm '+(dk?'':'br'))}</span><span>${esc(x)}</span></li>`).join('')}</ul>
   ${(t.bonuses||[]).length?`<b class="mv">BONUSLAR:</b><ul class="bl">${t.bonuses.map((id,i)=>{const b=bonusById(id);return b?`<li><span class="bn">${i+1}</span><span>${esc(b.name)}</span></li>`:''}).join('')}</ul>`:''}
@@ -756,8 +756,8 @@ VIEWS.program=({id})=>{
  const p=pById(id);if(!p)return backBtn('Topilmadi');
  const own=hasProg(id),pend=pending('program',id);
  const buyCard=own?'':`<div class="card" style="text-align:center;margin-bottom:12px">${ic('lock','lg')}${p.price?`<p style="margin:6px 0 12px">Bu dasturni alohida sotib oling: <b class="gt">${esc(p.price)}</b></p>${pend?`<span class="btn w" style="cursor:default">${ic('clock')} Tasdiq kutilmoqda</span>`:`<button class="btn gold w" data-h="${on(()=>buy('program',p.id))}">${ic('card')} Sotib olish</button>`}`:`<p style="margin:6px 0 12px">Bu dars bonus sifatida tariflar bilan beriladi.</p><button class="btn gold w" data-h="${on(()=>{seg.courses='list';tab('courses')})}">${ic('crown')} Tariflarni ko‘rish</button>`}</div>`;
- return backBtn(esc(p.title))+`<p class="mut" style="margin:-4px 0 12px">${esc(p.desc)}</p>`+buyCard+sec('Video darslar',p.lessons.length+' ta')+
- p.lessons.map((l,i)=>`<button class="lesson ${own?'':'lk'}" data-h="${on(()=>own?go({v:'lesson',cid:p.id,lid:l.id}):toast('Avval sotib oling'))}"><span class="n">${own?ic('play','sm'):ic('lock','sm')}</span><span class="t"><b>${i+1}. ${esc(l.title)}</b><br><small>${esc(l.dur)}</small></span></button>`).join('');
+ return backBtn(esc(p.title))+`<p class="mut" style="margin:-4px 0 12px">${esc(p.desc)}</p>`+buyCard+sec('Darslar',p.lessons.length+' ta')+
+ p.lessons.map((l,i)=>`<button class="lesson ${own?'':'lk'}" data-h="${on(()=>own?go({v:'lesson',cid:p.id,lid:l.id}):toast('Avval sotib oling'))}"><span class="n">${own?ic(LTI[l.type||'video']||'play','sm'):ic('lock','sm')}</span><span class="t"><b>${i+1}. ${esc(l.title)}</b><br><small>${esc(l.dur||LTYPE[l.type||'video']||'')}</small></span></button>`).join('');
 };
 const num=x=>parseInt(String(x).replace(/\D/g,''),10)||0;
 const sumF=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
@@ -839,12 +839,17 @@ VIEWS.lesson=({cid,lid})=>{
  if(!isAdm()){S.user.last={cid,lid};save()}
  const idx=c.lessons.indexOf(l),next=c.lessons[idx+1];
  const src=VIDS[l.id]||l.video;
- after.push(()=>{
+ const ltype=l.type||'video';
+ if((l.type||'video')==='video')after.push(()=>{
   const wm=$('#wm'),pl=$('#pl');const mv=()=>{if(!wm||!pl)return;wm.style.top=(8+Math.random()*78)+'%';wm.style.left=(4+Math.random()*55)+'%'};mv();wmTimer=setInterval(mv,3000);
   const vd=$('#vd');if(vd){vd.addEventListener('ratechange',()=>{if(vd.playbackRate>2)vd.playbackRate=1})}
  });
  const done=lessonDone(l);
  const nav=()=>{if(S.feat.progress&&!isAdm()){S.user.done[l.id]=true;save()}if(next){R.stack[R.stack.length-1]={v:'lesson',cid,lid:next.id};render(true);toast(S.feat.progress?'Dars yakunlandi':'Keyingi dars')}else{toast('Dastur yakunlandi!');back()}};
+ if(ltype!=='video'){
+  return backBtn('Dars')+`<div class="card tilt"><div class="row" style="flex-wrap:nowrap">${ic(LTI[ltype]||'book','lg')}<div style="flex:1"><b style="font-size:18px">${esc(l.title)}</b><br><small class="mut">${idx+1}/${c.lessons.length} · ${esc(c.title)}${done?' · ✓ ko‘rilgan':''}</small></div></div>${l.desc?`<p>${esc(l.desc)}</p>`:''}${l.body?`<div class="binfo">${esc(l.body)}</div>`:''}${l.url?`<div class="mt">${lnk(l.url,ic('globe')+' '+esc(l.btn||'Ochish'),'btn gold w')}</div>`:''}${!l.body&&!l.url&&!l.desc?'<p class="empty">Hali tarkib qo‘shilmagan</p>':''}</div>
+ <button class="btn gold w mt" data-h="${on(nav)}">${ic('check')} ${S.feat.progress?(next?'Tugatdim — keyingi dars':'Dasturni yakunlash'):(next?'Keyingi dars':'Dasturga qaytish')}</button>`;
+ }
  return backBtn('Dars')+`<div class="player protect" id="pl">${src?`<video id="vd" src="${esc(src)}" controls controlslist="nodownload noremoteplayback noplaybackrate" disablepictureinpicture disableremoteplayback playsinline preload="metadata"></video>`:`<div class="ph"><div><div class="pb">${ic('play','dk lg')}</div><b>${esc(l.title)}</b><br><small class="mut">Namuna: video hali yuklanmagan</small></div></div>`}
  <div class="wm" id="wm">${esc(S.user.name)} · ${esc(S.user.phone||'')} · ID ${esc(S.user.id)} · ${fd(today())}</div>
  <div class="cover" data-h="${on(()=>$('#pl').classList.remove('hid'))}">${ic('shield','lg')}<br>Himoyalangan kontent.<br>Davom etish uchun bosing</div></div>
@@ -901,6 +906,16 @@ function applyOwnerContent(){
  T('t1',{items:['Taobao','Pinduoduo','1688','Tmall','Zakaz urish 0 dan to mukammalikacha','Bonus: Kargo bilan ishlash — tovar qo‘lingizga kelguniga qadar','Kurator bilan Zoom uchrashuv','Nazoratda tovar zakaz qilish'],programs:['p1','p2','p3','p4','p6'],bonuses:['bk','bz','bn']});
  T('t2',{items:['WeChat ochish (darsliklar)','WeChat albom ochish','WeChat bilan ishlash uchun 150 ta ID','Alipay ro‘yxatdan o‘tish','Bonus: Kargo bilan ishlash','Kurator bilan Zoom — nazorat men bilan'],programs:['p7','p8','p9','p6'],bonuses:['b1','bk','bz','bn']});
  T('t3',{items:['WeChat ro‘yxatdan o‘tish — to‘liq o‘rgatiladi','«O‘zim uchun» tarifidagi barcha dasturlar: Taobao, Pinduoduo, 1688, Tmall','6 ta sirli dastur — ID kontaktlarni topish','5 000+ ta’minotchi kontakti beriladi','Zavodlar bilan ishlash','Kargo bilan ishlash','Natija: do‘kon ochish, optomchilar bilan ishlash yoki tovarni o‘zingiz olib kelib tarqatish'],programs:['p1','p2','p3','p4','p6','p7','p8','p9','p10','p11','p12','p13','p14','p15'],bonuses:['b1','b2','bk','bf']});
+ save();
+}
+function applyOwnerV3(){
+ if(S.ownerV3)return;S.ownerV3=true;
+ const ph=S.programs.filter(p=>/^Sirli dastur \d$/.test(p.title)&&!(p.lessons||[]).some(l=>l.video));
+ const ids=ph.map(p=>p.id);
+ S.programs=S.programs.filter(p=>!ids.includes(p.id));
+ S.tariffs.forEach(t=>{t.programs=(t.programs||[]).filter(x=>!ids.includes(x))});
+ const t3=S.tariffs.find(t=>t.id==='t3');if(t3){t3.bonuses=t3.bonuses||[];if(S.bonuses.find(b=>b.id==='bz')&&!t3.bonuses.includes('bz'))t3.bonuses.push('bz')}
+ S.programs.forEach(p=>(p.lessons||[]).forEach(l=>{if(!l.type)l.type='video'}));
  save();
 }
 function ensureContacts(){
@@ -983,7 +998,7 @@ VIEWS.settings=()=>{
  if(isAdm())return adminHome();
  after.push(()=>{const f=$('#pf');if(f){const pp=$('#pph');pp.oninput=()=>{pp.value=fmtPh(pp.value.replace(/\D/g,'').slice(0,9))};f.onsubmit=e=>{e.preventDefault();const n=$('#pn').value.trim();if(n.length>1)S.user.name=n;const d=pp.value.replace(/\D/g,'');if(d.length===9)S.user.phone='+998 '+fmtPh(d);{const pc=$('#pc');if(pc)S.user.cargo=pc.value.trim().toUpperCase()}const u=S.users.find(x=>x.id===S.user.id);if(u){u.name=S.user.name;u.phone=S.user.phone}save();render();toast('Saqlandi')}}});
  return`<div class="sec" style="margin-top:4px"><h2>Profil</h2></div>
- <form id="pf" class="card ff"><label class="fl"><span>Ism</span><input id="pn" value="${esc(S.user.name)}"></label><label class="fl"><span>Telefon</span><span class="ph-in"><b>+998</b><input id="pph" inputmode="tel" maxlength="12" value="${esc(String(S.user.phone||'').replace(/^\+998\s?/,''))}"></span></label>${CG()?`<label class="fl"><span>Kargo ID</span><input id="pc" value="${esc(S.user.cargo)}" placeholder="AK-1024"></label>`:''}<div class="row sm mut">${ic('user','sm')} Telegram ID: ${esc(S.user.id)} · versiya 11.12-20:40</div><button class="btn gold w" type="submit">${ic('check','dk')} Saqlash</button></form>
+ <form id="pf" class="card ff"><label class="fl"><span>Ism</span><input id="pn" value="${esc(S.user.name)}"></label><label class="fl"><span>Telefon</span><span class="ph-in"><b>+998</b><input id="pph" inputmode="tel" maxlength="12" value="${esc(String(S.user.phone||'').replace(/^\+998\s?/,''))}"></span></label>${CG()?`<label class="fl"><span>Kargo ID</span><input id="pc" value="${esc(S.user.cargo)}" placeholder="AK-1024"></label>`:''}<div class="row sm mut">${ic('user','sm')} Telegram ID: ${esc(S.user.id)} · versiya 11.12-21:05</div><button class="btn gold w" type="submit">${ic('check','dk')} Saqlash</button></form>
  <div class="sec"><h2>Mening xaridlarim</h2></div>
  ${myOrders().map(o=>{const t=o.kind==='tariff'?tById(o.ref):pById(o.ref);const nm=t?(o.kind==='tariff'?t.name+' '+t.sub:t.title):'Buyurtma';return`<div class="ali">${ic('book')}<span class="t"><b>${esc(nm)}</b><small>${o.kind==='tariff'?'Tarif':'Dastur'} · ${fd(o.date)} · kod ${esc(o.code||'—')}${o.status==='no'&&o.reason?'<br>Sabab: '+esc(o.reason):''}</small></span>${o.status==='ok'?'<span class="badge ok">Faol</span>':o.status==='wait'?'<span class="badge w">Tekshirilmoqda</span>':'<span class="badge bad">Rad etildi</span>'}</div>`}).join('<div style="height:8px"></div>')||'<p class="empty">Xaridlar yo‘q</p>'}
  ${inviteBox()}
@@ -1012,7 +1027,7 @@ function adminHome(){
  <div class="amenu mt">${M.filter(m=>CG()||!['a-countries','a-flights','a-parcels'].includes(m[0])).map(m=>tileB(m[1],m[2],m[3],()=>go({v:m[0]}))).join('')}</div>
  <div class="row g mt"><button class="btn" style="flex:1" data-h="${on(()=>{role='client';tab('home')})}">${ic('exit')} Mijoz rejimi</button><button class="btn danger" data-h="${on(resetDemo)}">${ic('trash')} Demo’ni tiklash</button></div>`;
 }
-let rs=0;function resetDemo(){if(Date.now()-rs>3000){rs=Date.now();toast('Tasdiqlash uchun yana bir marta bosing');return}S=seed();fill();ensureContacts();applyOwnerContent();save();role='client';tab('home');toast('Namuna ma’lumotlar tiklandi')}
+let rs=0;function resetDemo(){if(Date.now()-rs>3000){rs=Date.now();toast('Tasdiqlash uchun yana bir marta bosing');return}S=seed();fill();ensureContacts();applyOwnerContent();applyOwnerV3();save();role='client';tab('home');toast('Namuna ma’lumotlar tiklandi')}
 const BONUS_O=()=>S.bonuses.map(b=>[b.id,b.name]);
 const COUNTRY_O=()=>S.countries.map(c=>[c.code,c.name]);
 const STAGE_O=()=>S.stages.map((s,i)=>[i,s]);
@@ -1092,12 +1107,22 @@ VIEWS['a-tariff']=({id})=>{
  <button class="btn gold w mt" data-h="${on(add)}">${ic('plus','dk')} Bonus qo‘shish</button>
  <p class="note">Bonuslar mijozga 1-bonus, 2-bonus ... tartibida ko‘rinadi. Tartibni strelkalar bilan o‘zgartiring.</p>`;
 };
-VIEWS['a-programs']=()=>backBtn('Dasturlar')+alist(S.programs,p=>({t:p.title,s:p.lessons.length+' dars · '+(p.price||'bonus (sotilmaydi)'),img:`<span class="cov" style="width:44px">${ic('play','sm')}</span>`}),()=>[{k:'title',l:'Dastur nomi',req:1},{k:'desc',l:'Tavsif',t:'textarea'},{k:'price',l:'Alohida narx (bo‘sh = faqat bonus)',ph:'99 000 so‘m'}],()=>({id:uid(),title:'',desc:'',price:'99 000 so‘m',lessons:[]}),'Dastur',p=>go({v:'a-program',id:p.id}));
+const LTYPE={video:'Video',link:'Dastur / havola',text:'Matn / qo‘llanma'};
+const LTI={video:'play',link:'globe',text:'book'};
+const PROG_FIELDS=()=>[{k:'title',l:'Dastur nomi',req:1},{k:'desc',l:'Tavsif',t:'textarea'},{k:'price',l:'Alohida narx (bo‘sh = faqat tarif ichida)',ph:'99 000 so‘m'},{k:'tariffs',l:'Qaysi tariflarda ochiladi',t:'checks',o:S.tariffs.map(t=>[t.id,t.name+' '+t.sub])}];
+function progForm(p,isNew){
+ const obj=Object.assign({},p,{tariffs:isNew?(S.tariffs.find(t=>t.id==='t3')?['t3']:[]):S.tariffs.filter(t=>(t.programs||[]).includes(p.id)).map(t=>t.id)});
+ form(isNew?'Yangi dastur':'Dastur',PROG_FIELDS(),obj,o=>{const sel=o.tariffs||[];const rest=Object.assign({},o);delete rest.tariffs;Object.assign(p,rest);if(isNew&&!S.programs.includes(p))S.programs.push(p);
+  S.tariffs.forEach(t=>{t.programs=(t.programs||[]).filter(x=>x!==p.id);if(sel.includes(t.id))t.programs.push(p.id)})},
+  isNew?null:()=>{S.programs.splice(S.programs.indexOf(p),1);S.tariffs.forEach(t=>{t.programs=(t.programs||[]).filter(x=>x!==p.id)});S.bonuses.forEach(b=>{b.programs=(b.programs||[]).filter(x=>x!==p.id)});setTimeout(back,0)});
+}
+VIEWS['a-programs']=()=>backBtn('Dasturlar')+`<p class="note" style="margin:-4px 2px 12px">Yangi dastur (masalan sirli dastur) qo‘shing: video darslar, dastur havolasi yoki qo‘llanma. Qaysi tarifda ochilishini ham shu yerda tanlaysiz.</p><div class="al">${S.programs.map(p=>`<button class="ali" data-h="${on(()=>go({v:'a-program',id:p.id}))}"><span class="cov" style="width:44px">${ic('play','sm')}</span><span class="t"><b>${esc(p.title)}</b><small>${p.lessons.length} dars · ${esc(p.price||'faqat tarif ichida')} · ${S.tariffs.filter(t=>(t.programs||[]).includes(p.id)).length} tarifda</small></span>${ic('edit','sm')}</button>`).join('')||'<p class="empty">Hozircha bo‘sh</p>'}</div><button class="btn gold w mt" data-h="${on(()=>progForm({id:uid(),title:'',desc:'',price:'',lessons:[]},true))}">${ic('plus','dk')} Yangi dastur qo‘shish</button>`;
+const LESSON_F=()=>[{k:'type',l:'Dars turi',t:'select',o:Object.entries(LTYPE)},{k:'title',l:'Dars nomi',req:1},{k:'dur',l:'Davomiyligi yoki izoh',ph:'15:30'},{k:'video',l:'Video havolasi (turi «Video» bo‘lsa)',ph:'https://...'},{k:'file',l:'Yoki video fayl (sinov uchun)',t:'video'},{k:'url',l:'Dastur / fayl / kanal havolasi (turi «Dastur / havola» bo‘lsa)',ph:'https://...'},{k:'btn',l:'Havola tugmasi matni',ph:'Dasturni ochish'},{k:'body',l:'Matn / qo‘llanma / izoh',t:'textarea',rows:5},{k:'desc',l:'Qisqa tavsif',t:'textarea'}];
 VIEWS['a-program']=({id})=>{
  const p=pById(id);if(!p)return backBtn('Topilmadi');
- return backBtn(esc(p.title))+`<button class="btn w" data-h="${on(()=>form('Dastur',[{k:'title',l:'Dastur nomi',req:1},{k:'desc',l:'Tavsif',t:'textarea'},{k:'price',l:'Alohida narx (bo‘sh = faqat bonus)'}],p,o=>Object.assign(p,o),()=>{S.programs.splice(S.programs.indexOf(p),1);S.tariffs.forEach(t=>{t.programs=(t.programs||[]).filter(x=>x!==p.id)});setTimeout(back,0)}))}">${ic('edit')} Dasturni tahrirlash</button>
- <div class="sec"><h2>Video darslar</h2><small>himoyalangan video</small></div>
- ${alist(p.lessons,l=>({t:l.title,s:l.dur+(l.video||VIDS[l.id]?' · video bor':'')}),()=>[{k:'title',l:'Dars nomi',req:1},{k:'dur',l:'Davomiyligi',ph:'15:30'},{k:'video',l:'Video havolasi (himoyalangan server)',ph:'https://...'},{k:'file',l:'Yoki video fayl (sinov uchun)',t:'video'},{k:'desc',l:'Dars tavsifi',t:'textarea'}],()=>({id:uid(),title:'',dur:'',video:'',desc:''}),'Dars')}`;
+ return backBtn(esc(p.title))+`<button class="btn w" data-h="${on(()=>progForm(p,false))}">${ic('edit')} Dasturni tahrirlash (nom, narx, tariflar)</button>
+ <div class="sec"><h2>Darslar</h2><small>video, dastur yoki qo‘llanma</small></div>
+ ${alist(p.lessons,l=>({t:l.title,s:(LTYPE[l.type||'video']||'')+(l.dur?' · '+l.dur:'')+((l.type||'video')==='video'&&(l.video||VIDS[l.id])?' · video bor':'')+(l.type==='link'&&l.url?' · havola bor':'')}),LESSON_F,()=>({id:uid(),type:'video',title:'',dur:'',video:'',url:'',btn:'',body:'',desc:''}),'Dars')}`;
 };
 VIEWS['a-bonuses']=()=>backBtn('Bonuslar')+alist(S.bonuses,b=>({t:b.name,s:(BK[b.kind]||'')+(b.kind==='contacts'?' · '+S.contacts.filter(c=>c.bonus===b.id).length+' ta kontakt':'')+(b.kind==='coupon'?' · '+(+b.percent||0)+'%':'')+' · '+S.tariffs.filter(t=>(t.bonuses||[]).includes(b.id)).length+' tarifda',img:`<span class="pgi" style="width:44px">${ic(BKI[b.kind]||'gift','sm')}</span>`}),BONUS_FIELDS,newBonus,'Bonus',x=>form('Bonus',BONUS_FIELDS(),x,o=>Object.assign(x,o),()=>{S.bonuses.splice(S.bonuses.indexOf(x),1);S.tariffs.forEach(t=>{t.bonuses=(t.bonuses||[]).filter(b=>b!==x.id)})}))+`<p class="note">Cheksiz bonus yarating: kontaktlar paketi, qo‘shimcha video dasturlar, qo‘llanma yoki havola, chegirma kuponi. Tarifga biriktirish: Tariflar → tarif → Bonus qo‘shish. Kontaktlar «WeChat kontaktlar» bo‘limida qo‘shiladi.</p>`;
 VIEWS['a-contacts']=()=>{
@@ -1166,7 +1191,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 /* ---------- Ishga tushirish ---------- */
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#070707');tg.setBackgroundColor('#070707');tg.disableVerticalSwipes&&tg.disableVerticalSwipes();tg.BackButton.onClick(()=>{if($('#sheet').classList.contains('open'))closeSheet();else back()});const u=tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u){S.user.id=String(u.id);if(!S.user.name)S.user.name=u.first_name||'';save()}}catch(e){}}
 $('#spName').textContent=S.brand.name;$('#spTag').textContent=S.brand.tag;
-ensureContacts();applyOwnerContent();render();trackOpen();
+ensureContacts();applyOwnerContent();applyOwnerV3();render();trackOpen();
 setTimeout(()=>$('#splash').classList.add('hide'),matchMedia('(prefers-reduced-motion: reduce)').matches?200:2100);
 }
 </script>
