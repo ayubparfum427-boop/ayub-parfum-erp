@@ -502,7 +502,7 @@ function fill(){
  if(S.user.reg&&!S.users.some(u=>u.id===S.user.id))S.users.unshift({id:S.user.id,name:S.user.name,phone:S.user.phone,date:'',devices:[],coupons:[],grants:[]});
 }
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Xotira to‘ldi: rasmlarni kamroq yuklang')}if(typeof srvDirty==='function')srvDirty()};
-const VIDS={}; // sessiya davomida yuklangan video fayllar
+const VIDS={},VURL={}; // sessiya davomida yuklangan video fayllar
 
 /* ---------- Yordamchilar ---------- */
 const $=s=>document.querySelector(s);
@@ -661,13 +661,24 @@ function form(title,fields,obj,onSave,onDel){
   if(f.t==='select')return`<label class="fl"><span>${f.l}</span><select id="${id}">${f.o.map(([a,b])=>`<option value="${esc(a)}" ${String(a)===String(v)?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
   if(f.t==='checks')return`<div class="fl"><span>${f.l}</span>${f.o.length?f.o.map(([a,b])=>`<label class="ck"><input type="checkbox" name="c_${f.k}" value="${esc(a)}" ${(v||[]).includes(a)?'checked':''}> ${esc(b)}</label>`).join(''):'<small>Avval bonus qo‘shing</small>'}</div>`;
   if(f.t==='image'||f.t==='images')return`<div class="fl"><span>${f.l}</span><div class="imgs" id="p_${f.k}">${imgs(f.k)}</div><label class="up">${ic('upload','sm')} Rasm yuklash<input id="${id}" type="file" accept="image/*" ${f.t==='images'?'multiple':''} hidden></label></div>`;
-  if(f.t==='video')return`<div class="fl"><span>${f.l}</span><label class="up">${ic('upload','sm')} Video fayl tanlash<input id="${id}" type="file" accept="video/*" hidden></label><small id="vn_${f.k}">${VIDS[o.id]?'Fayl biriktirilgan (sessiya)':''}</small></div>`;
+  if(f.t==='video')return`<div class="fl"><span>${f.l}</span><label class="up">${ic('upload','sm')} Video fayl tanlash<input id="${id}" type="file" accept="video/*" hidden></label><div class="vprog" id="vp_${f.k}" style="display:none;height:6px;border-radius:4px;background:rgba(255,255,255,.12);margin-top:8px;overflow:hidden"><i style="display:block;height:100%;width:0;background:#d4af37"></i></div><small id="vn_${f.k}">${/^sb:/.test(o.video||'')?'✓ Video yuklangan':(VIDS[o.id]?'Fayl biriktirilgan (sessiya)':'')}</small></div>`;
   return`<label class="fl"><span>${f.l}</span><input id="${id}" type="${f.t||'text'}" value="${esc(v)}" ${f.ph?`placeholder="${esc(f.ph)}"`:''}></label>`;
  }).join('');
  sheet(shHead(title)+`<form id="ff" class="ff">${html}<div class="row g" style="margin-top:6px">${onDel?`<button type="button" class="btn danger" data-h="${on(()=>{onDel();save();closeSheet();render();toast('O‘chirildi')})}">${ic('trash')} O‘chirish</button>`:''}<button class="btn gold" style="flex:1" type="submit">${ic('check')} Saqlash</button></div></form>`);
  fields.forEach(f=>{const el=document.getElementById('f_'+f.k);
   if(f.t==='image'||f.t==='images')el.onchange=async()=>{for(const file of el.files){try{const d=await readImg(file,f.max||640);if(f.t==='images'){o[f.k]=o[f.k]||[];o[f.k].push(d)}else o[f.k]=d}catch(e){toast('Rasmni o‘qib bo‘lmadi')}}document.getElementById('p_'+f.k).innerHTML=imgs(f.k);el.value=''};
-  if(f.t==='video')el.onchange=()=>{const file=el.files[0];if(file){VIDS[o.id]=URL.createObjectURL(file);document.getElementById('vn_'+f.k).textContent='Biriktirildi: '+file.name}};
+  if(f.t==='video')el.onchange=async()=>{const file=el.files[0];if(!file)return;const vn=document.getElementById('vn_'+f.k),bar=document.getElementById('vp_'+f.k),inp=document.getElementById('f_video');
+   if(!SRV){VIDS[o.id]=URL.createObjectURL(file);vn.textContent='Biriktirildi (faqat sinov): '+file.name;return}
+   const mb=file.size/1048576;vn.textContent='Tayyorlanmoqda…';
+   const sg=await api('video.sign',{lid:o.id||uid(),ext:(file.name.split('.').pop()||'mp4')});
+   if(!sg.ok){vn.textContent='Xato: '+(sg.err||'yuklab bo‘lmadi');return}
+   bar.style.display='block';const bi=bar.firstChild;
+   const done=await new Promise(res=>{const x=new XMLHttpRequest();x.open('PUT',sg.url);x.setRequestHeader('x-upsert','true');
+    x.upload.onprogress=e=>{if(e.lengthComputable){const p=Math.round(e.loaded/e.total*100);bi.style.width=p+'%';vn.textContent='Yuklanmoqda… '+p+'% ('+Math.round(e.loaded/1048576)+' / '+Math.round(mb)+' MB). Oynani yopmang.'}};
+    x.onload=()=>res(x.status>=200&&x.status<300?'':(x.status===413?'Fayl juda katta (server limiti). Kichikroq qilib yuboring.':'Server xatosi ('+x.status+')'));x.onerror=()=>res('Internet uzildi, qayta urinib ko‘ring');
+    const fd=new FormData();fd.append('cacheControl','3600');fd.append('',file);x.send(fd)});
+   if(done){vn.textContent='Xato: '+done;bar.style.display='none';return}
+   o.video='sb:'+sg.path;if(inp)inp.value=o.video;vn.textContent='✓ Video yuklandi ('+Math.round(mb)+' MB). Endi «Saqlash» ni bosing.';delete VIDS[o.id]};
  });
  $('#ff').onsubmit=e=>{e.preventDefault();
   for(const f of fields){const el=document.getElementById('f_'+f.k);
@@ -907,11 +918,13 @@ VIEWS.lesson=({cid,lid})=>{
  }
  if(!isAdm()){S.user.last={cid,lid};save()}
  const idx=c.lessons.indexOf(l),next=c.lessons[idx+1];
- const src=VIDS[l.id]||l.video;
+ const isSb=/^sb:/.test(l.video||'');const src=VIDS[l.id]||(isSb?'':l.video);
  const ltype=l.type||'video';
  if((l.type||'video')==='video')after.push(()=>{
   const wm=$('#wm'),pl=$('#pl');const mv=()=>{if(!wm||!pl)return;wm.style.top=(8+Math.random()*78)+'%';wm.style.left=(4+Math.random()*55)+'%'};mv();wmTimer=setInterval(mv,3000);
   const vd=$('#vd');if(vd){vd.addEventListener('ratechange',()=>{if(vd.playbackRate>2)vd.playbackRate=1})}
+  if(isSb&&vd){const pth=l.video.slice(3),c0=VURL[pth];const setU=u=>{vd.src=u;const ph=$('#vload');if(ph)ph.remove()};
+   if(c0&&c0.t>Date.now())setU(c0.u);else api('video.url',{path:pth,lid:l.id}).then(r=>{if(r&&r.url){VURL[pth]={u:r.url,t:Date.now()+3*3600e3};setU(r.url)}else{const ph=$('#vload');if(ph)ph.innerHTML='<small class="mut">'+esc((r&&r.err)||'Video yuklanmadi')+'</small>'}})}
  });
  const done=lessonDone(l);
  const nav=()=>{if(S.feat.progress&&!isAdm()){S.user.done[l.id]=true;save()}if(next){R.stack[R.stack.length-1]={v:'lesson',cid,lid:next.id};render(true);toast(S.feat.progress?'Dars yakunlandi':'Keyingi dars')}else{toast('Dastur yakunlandi!');back()}};
@@ -919,7 +932,7 @@ VIEWS.lesson=({cid,lid})=>{
   return backBtn('Dars')+`<div class="card tilt"><div class="row" style="flex-wrap:nowrap">${ic(LTI[ltype]||'book','lg')}<div style="flex:1"><b style="font-size:18px">${esc(l.title)}</b><br><small class="mut">${idx+1}/${c.lessons.length} · ${esc(c.title)}${done?' · ✓ ko‘rilgan':''}</small></div></div>${l.desc?`<p>${esc(l.desc)}</p>`:''}${l.body?`<div class="binfo">${esc(l.body)}</div>`:''}${l.url?`<div class="mt">${lnk(l.url,ic('globe')+' '+esc(l.btn||'Ochish'),'btn gold w')}</div>`:''}${!l.body&&!l.url&&!l.desc?'<p class="empty">Hali tarkib qo‘shilmagan</p>':''}</div>
  <button class="btn gold w mt" data-h="${on(nav)}">${ic('check')} ${S.feat.progress?(next?'Tugatdim — keyingi dars':'Dasturni yakunlash'):(next?'Keyingi dars':'Dasturga qaytish')}</button>`;
  }
- return backBtn('Dars')+`<div class="player protect" id="pl">${src?`<video id="vd" src="${esc(src)}" controls controlslist="nodownload noremoteplayback noplaybackrate" disablepictureinpicture disableremoteplayback playsinline preload="metadata"></video>`:`<div class="ph"><div><div class="pb">${ic('play','dk lg')}</div><b>${esc(l.title)}</b><br><small class="mut">Namuna: video hali yuklanmagan</small></div></div>`}
+ return backBtn('Dars')+`<div class="player protect" id="pl">${(src||isSb)?`<video id="vd" ${src?'src="'+esc(src)+'"':''} controls controlslist="nodownload noremoteplayback noplaybackrate" disablepictureinpicture disableremoteplayback playsinline preload="metadata"></video>${isSb?'<div id="vload" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><small class="mut">Video yuklanmoqda…</small></div>':''}`:`<div class="ph"><div><div class="pb">${ic('play','dk lg')}</div><b>${esc(l.title)}</b><br><small class="mut">Namuna: video hali yuklanmagan</small></div></div>`}
  <div class="wm" id="wm">${esc(S.user.name)} · ${esc(S.user.phone||'')} · ID ${esc(S.user.id)} · ${fd(today())}</div>
  <div class="cover" data-h="${on(()=>$('#pl').classList.remove('hid'))}">${ic('shield','lg')}<br>Himoyalangan kontent.<br>Davom etish uchun bosing</div></div>
  <h3 style="font-size:24px;margin:14px 0 4px">${esc(l.title)}</h3><p class="mut" style="margin:0">${idx+1}/${c.lessons.length} · ${esc(l.dur)} · ${esc(c.title)}${done?' · ✓ ko‘rilgan':''}</p>${l.desc?`<p>${esc(l.desc)}</p>`:''}
@@ -1256,7 +1269,7 @@ function progForm(p,isNew){
   isNew?null:()=>{S.programs.splice(S.programs.indexOf(p),1);S.tariffs.forEach(t=>{t.programs=(t.programs||[]).filter(x=>x!==p.id)});S.bonuses.forEach(b=>{b.programs=(b.programs||[]).filter(x=>x!==p.id)});setTimeout(back,0)});
 }
 VIEWS['a-programs']=()=>backBtn('Dasturlar')+`<p class="note" style="margin:-4px 2px 12px">Yangi dastur (masalan sirli dastur) qo‘shing: video darslar, dastur havolasi yoki qo‘llanma. Qaysi tarifda ochilishini ham shu yerda tanlaysiz.</p><div class="al">${S.programs.map(p=>`<button class="ali" data-h="${on(()=>go({v:'a-program',id:p.id}))}"><span class="cov" style="width:44px">${ic('play','sm')}</span><span class="t"><b>${esc(p.title)}</b><small>${p.lessons.length} dars · ${esc(p.price||'faqat tarif ichida')} · ${S.tariffs.filter(t=>(t.programs||[]).includes(p.id)).length} tarifda</small></span>${ic('edit','sm')}</button>`).join('')||'<p class="empty">Hozircha bo‘sh</p>'}</div><button class="btn gold w mt" data-h="${on(()=>progForm({id:uid(),title:'',desc:'',price:'',lessons:[]},true))}">${ic('plus','dk')} Yangi dastur qo‘shish</button>`;
-const LESSON_F=()=>[{k:'type',l:'Dars turi',t:'select',o:Object.entries(LTYPE)},{k:'title',l:'Dars nomi',req:1},{k:'dur',l:'Davomiyligi yoki izoh',ph:'15:30'},{k:'video',l:'Video havolasi (turi «Video» bo‘lsa)',ph:'https://...'},{k:'file',l:'Yoki video fayl (sinov uchun)',t:'video'},{k:'url',l:'Dastur / fayl / kanal havolasi (turi «Dastur / havola» bo‘lsa)',ph:'https://...'},{k:'btn',l:'Havola tugmasi matni',ph:'Dasturni ochish'},{k:'body',l:'Matn / qo‘llanma / izoh',t:'textarea',rows:5},{k:'desc',l:'Qisqa tavsif',t:'textarea'}];
+const LESSON_F=()=>[{k:'type',l:'Dars turi',t:'select',o:Object.entries(LTYPE)},{k:'title',l:'Dars nomi',req:1},{k:'dur',l:'Davomiyligi yoki izoh',ph:'15:30'},{k:'file',l:'Video yuklash (telefon yoki kompyuterdan tanlang)',t:'video'},{k:'video',l:'Yoki tashqi video havolasi',ph:'https://...'},{k:'url',l:'Dastur / fayl / kanal havolasi (turi «Dastur / havola» bo‘lsa)',ph:'https://...'},{k:'btn',l:'Havola tugmasi matni',ph:'Dasturni ochish'},{k:'body',l:'Matn / qo‘llanma / izoh',t:'textarea',rows:5},{k:'desc',l:'Qisqa tavsif',t:'textarea'}];
 VIEWS['a-program']=({id})=>{
  const p=pById(id);if(!p)return backBtn('Topilmadi');
  return backBtn(esc(p.title))+`<button class="btn w" data-h="${on(()=>progForm(p,false))}">${ic('edit')} Dasturni tahrirlash (nom, narx, tariflar)</button>
