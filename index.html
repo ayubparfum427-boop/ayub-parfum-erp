@@ -386,7 +386,7 @@ function seed(){
  cargo:{bot:'https://t.me/kargo_id_bot'},
  stages:['Omborda qabul qilindi','Yo‘lga chiqdi','Chegara / bojxona','O‘zbekistonga yetib keldi','Topshirishga tayyor'],
  cats:['Kiyim','Sumka','Poyabzal','Aksessuar','Bolalar kiyimi','Kosmetika'],
- bonuses:[{id:'b1',name:'WeChat 150 ta ID',level:1,desc:'Kiyim, sumka va poyabzal ta’minotchilari: WeChat ID va QR kodlar'},{id:'b2',name:'5 000+ ta’minotchi raqami',level:2,desc:'Kengaytirilgan baza: barcha toifalar, Guangzhou va Yiwu bozorlari'}],
+ bonuses:[{id:'b1',name:'WeChat 150 ta ID',level:1,desc:'Kiyim, sumka, poyabzal va aksessuar ta’minotchilari: WeChat ID va QR kodlar'},{id:'b2',name:'5 000+ ta’minotchi raqami',level:2,desc:'Kengaytirilgan baza: barcha toifalar, Guangzhou va Yiwu bozorlari'}],
  programs:programs,
  tariffs:[
   {id:'t1',name:'O‘ZIM UCHUN',sub:'TARIFI',slogan:'O‘z biznesingizni 0 dan boshlang!',price:'299 000',unit:'so‘m',old:'',badge:'',style:'light',
@@ -865,23 +865,25 @@ VIEWS.bonuspack=({id})=>{const b=S.bonuses.find(x=>x.id===id);if(!b)return backB
 /* Bonuslar */
 const CATI={'Kiyim':['👗','#3b2a14','#d4af37'],'Sumka':['👜','#2e1d1d','#e0a96d'],'Poyabzal':['👟','#1c2a33','#8fc7e8'],'Aksessuar':['💍','#2b2336','#c9a6ff'],'Bolalar kiyimi':['🧸','#1f3326','#9be3a8'],'Kosmetika':['💄','#3a1f2a','#ff9ec2']};
 function samplePhoto(cat,label,i){
- const c=CATI[cat]||['🛍️','#262016','#d4af37'];const sh=['M0 0H400V300H0Z'];
+ const c=(CATI[cat]||['🛍️','#262016','#d4af37']).slice();c[0]=prodEmo(label,cat);const sh=['M0 0H400V300H0Z'];
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset="1" stop-color="#0d0c0a"/></linearGradient></defs><rect width="400" height="300" fill="url(#g)"/><circle cx="${90+i*110}" cy="${70+i*20}" r="${90-i*10}" fill="${c[2]}" opacity=".12"/><text x="200" y="165" font-size="96" text-anchor="middle">${c[0]}</text><text x="200" y="232" font-size="22" font-weight="700" fill="#f6e7b4" text-anchor="middle" font-family="sans-serif">${String(label).replace(/&/g,'&amp;').replace(/</g,'&lt;').slice(0,28)}</text><text x="200" y="272" font-size="13" fill="${c[2]}" text-anchor="middle" font-family="sans-serif" letter-spacing="2">NAMUNA RASM</text></svg>`;
  return'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
 const CS=[
- [['Ayollar ko‘ylaklari','Ayollar kostyumlari','Bluzka va yubkalar','Mavsumiy kolleksiya'],'Guangzhou','30 dona'],
- [['Erkaklar kurtkalari','Paltolar','Bomber va parkalar'],'Shahe','2 rang × 5 o‘lcham'],
- [['Ayollar sumkalari','Eko-teri sumkalar','Logotip bosish xizmati'],'Yiwu','20 dona'],
- [['Charm sumkalar','Hamyonlar','Portfel va kamarlar'],'Guangzhou','10 dona'],
- [['Krossovkalar','Sport poyabzallari','36–45 o‘lcham'],'Putian','12 juft'],
- [['Bolalar setlari','0–12 yosh kiyimlari','Paxta pijama'],'Guangzhou','20 set'],
+ [['Ayollar ko‘ylaklari','Ayollar kostyumlari','Bluzkalar','Yubkalar'],'Guangzhou','30 dona'],
+ [['Erkaklar kurtkalari','Erkaklar paltolari','Bomber kurtkalar','Parkalar'],'Guangzhou (Shahe)','2 rang × 5 o‘lcham'],
+ [['Ayollar sumkalari','Eko-teri sumkalar','Yelka sumkalari'],'Yiwu','20 dona'],
+ [['Charm sumkalar','Hamyonlar','Portfellar','Kamarlar'],'Guangzhou','10 dona'],
+ [['Krossovkalar','Sport poyabzallari','Kedlar'],'Putian','12 juft'],
+ [['Bolalar setlari','Bolalar futbolkalari','Bolalar pijamalari'],'Guangzhou','20 set'],
  [['Soatlar','Kamarlar','Ko‘zoynaklar','Bijuteriya'],'Yiwu','aralash partiya'],
- [['Ipak ro‘mollar','Sharflar','Sovg‘a qutisi'],'Hangzhou','10 dona'],
- [['Klassik tuflilar','Botinkalar','Charm poyabzal'],'Wenzhou','6 juft'],
- [['Teri parvarishi','Dekorativ kosmetika','Sertifikatli mahsulotlar'],'Guangzhou','24 dona'],
- [['Sport kostyumlar','Futbolkalar','O‘z brendingiz ostida'],'Shenzhen','30 dona'],
- [['Sviterlar','Trikotaj kiyimlar','Kuz-qish mavsumi'],'Changshu','50 dona']];
+ [['Ipak ro‘mollar','Sharflar'],'Hangzhou','10 dona'],
+ [['Klassik tuflilar','Botinkalar','Charm poyabzallar'],'Wenzhou','6 juft'],
+ [['Teri parvarishi vositalari','Dekorativ kosmetika'],'Guangzhou','24 dona'],
+ [['Sport kostyumlar','Futbolkalar','Sport shimlari'],'Shenzhen','30 dona'],
+ [['Sviterlar','Trikotaj kiyimlar','Kardiganlar'],'Changshu','50 dona']];
+const PEMO=[[/sumka|hamyon|portfel/i,'👜'],[/krossovka|kedlar|sport poyabzal/i,'👟'],[/tufli|botinka|poyabzal/i,'👞'],[/kurtka|palto|parka|bomber/i,'🧥'],[/ko‘ylak/i,'👗'],[/kostyum|shim/i,'👔'],[/bluzka|futbolka|sviter|trikotaj|kardigan/i,'👚'],[/yubka/i,'👗'],[/bolalar/i,'🧸'],[/soat/i,'⌚'],[/ko‘zoynak/i,'🕶️'],[/bijuteriya/i,'💍'],[/ro‘mol|sharf/i,'🧣'],[/kamar/i,'🪢'],[/kosmetika|parvarish/i,'💄']];
+function prodEmo(label,cat){const m=PEMO.find(x=>x[0].test(label));return m?m[1]:(CATI[cat]||['🛍️'])[0]}
 function applyOwnerContent(){
  if(S.ownerV2)return;S.ownerV2=true;
  const PR='99 000 so‘m';
@@ -916,6 +918,15 @@ function applyOwnerV3(){
  S.tariffs.forEach(t=>{t.programs=(t.programs||[]).filter(x=>!ids.includes(x))});
  const t3=S.tariffs.find(t=>t.id==='t3');if(t3){t3.bonuses=t3.bonuses||[];if(S.bonuses.find(b=>b.id==='bz')&&!t3.bonuses.includes('bz'))t3.bonuses.push('bz')}
  S.programs.forEach(p=>(p.lessons||[]).forEach(l=>{if(!l.type)l.type='video'}));
+ save();
+}
+function applyContactsV4(){
+ if(S.contactsV4)return;S.contactsV4=true;
+ S.contacts.forEach(c=>{
+  const m=/^WX-(\d+)$/.exec(c.id),sm=m&&CS[+m[1]-1001];
+  if(sm&&c.samplePhotos){c.sells=sm[0].slice();c.city=sm[1];c.minOrder=sm[2];
+   c.photos=[0,1,2].map(i=>samplePhoto(c.cat,c.sells[i%c.sells.length],i))}
+ });
  save();
 }
 function ensureContacts(){
@@ -998,7 +1009,7 @@ VIEWS.settings=()=>{
  if(isAdm())return adminHome();
  after.push(()=>{const f=$('#pf');if(f){const pp=$('#pph');pp.oninput=()=>{pp.value=fmtPh(pp.value.replace(/\D/g,'').slice(0,9))};f.onsubmit=e=>{e.preventDefault();const n=$('#pn').value.trim();if(n.length>1)S.user.name=n;const d=pp.value.replace(/\D/g,'');if(d.length===9)S.user.phone='+998 '+fmtPh(d);{const pc=$('#pc');if(pc)S.user.cargo=pc.value.trim().toUpperCase()}const u=S.users.find(x=>x.id===S.user.id);if(u){u.name=S.user.name;u.phone=S.user.phone}save();render();toast('Saqlandi')}}});
  return`<div class="sec" style="margin-top:4px"><h2>Profil</h2></div>
- <form id="pf" class="card ff"><label class="fl"><span>Ism</span><input id="pn" value="${esc(S.user.name)}"></label><label class="fl"><span>Telefon</span><span class="ph-in"><b>+998</b><input id="pph" inputmode="tel" maxlength="12" value="${esc(String(S.user.phone||'').replace(/^\+998\s?/,''))}"></span></label>${CG()?`<label class="fl"><span>Kargo ID</span><input id="pc" value="${esc(S.user.cargo)}" placeholder="AK-1024"></label>`:''}<div class="row sm mut">${ic('user','sm')} Telegram ID: ${esc(S.user.id)} · versiya 11.12-21:05</div><button class="btn gold w" type="submit">${ic('check','dk')} Saqlash</button></form>
+ <form id="pf" class="card ff"><label class="fl"><span>Ism</span><input id="pn" value="${esc(S.user.name)}"></label><label class="fl"><span>Telefon</span><span class="ph-in"><b>+998</b><input id="pph" inputmode="tel" maxlength="12" value="${esc(String(S.user.phone||'').replace(/^\+998\s?/,''))}"></span></label>${CG()?`<label class="fl"><span>Kargo ID</span><input id="pc" value="${esc(S.user.cargo)}" placeholder="AK-1024"></label>`:''}<div class="row sm mut">${ic('user','sm')} Telegram ID: ${esc(S.user.id)} · versiya 11.12-21:40</div><button class="btn gold w" type="submit">${ic('check','dk')} Saqlash</button></form>
  <div class="sec"><h2>Mening xaridlarim</h2></div>
  ${myOrders().map(o=>{const t=o.kind==='tariff'?tById(o.ref):pById(o.ref);const nm=t?(o.kind==='tariff'?t.name+' '+t.sub:t.title):'Buyurtma';return`<div class="ali">${ic('book')}<span class="t"><b>${esc(nm)}</b><small>${o.kind==='tariff'?'Tarif':'Dastur'} · ${fd(o.date)} · kod ${esc(o.code||'—')}${o.status==='no'&&o.reason?'<br>Sabab: '+esc(o.reason):''}</small></span>${o.status==='ok'?'<span class="badge ok">Faol</span>':o.status==='wait'?'<span class="badge w">Tekshirilmoqda</span>':'<span class="badge bad">Rad etildi</span>'}</div>`}).join('<div style="height:8px"></div>')||'<p class="empty">Xaridlar yo‘q</p>'}
  ${inviteBox()}
@@ -1027,7 +1038,7 @@ function adminHome(){
  <div class="amenu mt">${M.filter(m=>CG()||!['a-countries','a-flights','a-parcels'].includes(m[0])).map(m=>tileB(m[1],m[2],m[3],()=>go({v:m[0]}))).join('')}</div>
  <div class="row g mt"><button class="btn" style="flex:1" data-h="${on(()=>{role='client';tab('home')})}">${ic('exit')} Mijoz rejimi</button><button class="btn danger" data-h="${on(resetDemo)}">${ic('trash')} Demo’ni tiklash</button></div>`;
 }
-let rs=0;function resetDemo(){if(Date.now()-rs>3000){rs=Date.now();toast('Tasdiqlash uchun yana bir marta bosing');return}S=seed();fill();ensureContacts();applyOwnerContent();applyOwnerV3();save();role='client';tab('home');toast('Namuna ma’lumotlar tiklandi')}
+let rs=0;function resetDemo(){if(Date.now()-rs>3000){rs=Date.now();toast('Tasdiqlash uchun yana bir marta bosing');return}S=seed();fill();ensureContacts();applyOwnerContent();applyOwnerV3();applyContactsV4();save();role='client';tab('home');toast('Namuna ma’lumotlar tiklandi')}
 const BONUS_O=()=>S.bonuses.map(b=>[b.id,b.name]);
 const COUNTRY_O=()=>S.countries.map(c=>[c.code,c.name]);
 const STAGE_O=()=>S.stages.map((s,i)=>[i,s]);
@@ -1191,7 +1202,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 /* ---------- Ishga tushirish ---------- */
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#070707');tg.setBackgroundColor('#070707');tg.disableVerticalSwipes&&tg.disableVerticalSwipes();tg.BackButton.onClick(()=>{if($('#sheet').classList.contains('open'))closeSheet();else back()});const u=tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u){S.user.id=String(u.id);if(!S.user.name)S.user.name=u.first_name||'';save()}}catch(e){}}
 $('#spName').textContent=S.brand.name;$('#spTag').textContent=S.brand.tag;
-ensureContacts();applyOwnerContent();applyOwnerV3();render();trackOpen();
+ensureContacts();applyOwnerContent();applyOwnerV3();applyContactsV4();render();trackOpen();
 setTimeout(()=>$('#splash').classList.add('hide'),matchMedia('(prefers-reduced-motion: reduce)').matches?200:2100);
 }
 </script>
