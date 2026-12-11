@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Daro Mix School</title>
 <meta name="claude:search" content="Telegram mini ilova: Xitoydan buyurtma berishni o‘rgatuvchi maktab. Uch tarif (O‘zim uchun, WeChat Mini, Premium) tepadan pastga kartalar ko‘rinishida, har tarif ichida video darslar va WeChat ta’minotchi kontaktlari bonus sifatida ochiladi. Alohida dasturlar, kargo (Xitoy, Turkiya, Germaniya, AQSH), reyslar, aloqa va admin panel. Qora, oltin va oq premium dizayn.">
+<link rel="preload" as="image" href="logo.webp">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
@@ -82,7 +83,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{to{opacity:1;transform:none}}@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 </style>
 <div class="splash" id="splash"><div>
-<svg viewBox="0 0 120 120" width="132" height="132" style="display:block;margin:auto"><circle class="ring" cx="60" cy="60" r="52" fill="none" stroke="url(#gg)" stroke-width="2.5"/><g class="crw"><path d="M33 52l12 11 15-20 15 20 12-11-5 30H38z" fill="url(#gg)"/><rect x="38" y="85" width="44" height="5" rx="2" fill="url(#gg)"/></g></svg>
+<div class="spl" id="spl"><i class="spg"></i><img id="spLogo" src="logo.webp" alt=""><u class="sh"></u></div>
 <p><span id="spName" class="gt" style="font:700 34px 'Cormorant Garamond',serif;display:block"></span><small style="color:var(--mut)" id="spTag"></small></p>
 </div></div>
 
@@ -160,6 +161,26 @@ main{padding:16px}
 .intro ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.intro li{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid var(--ln);background:#0e0d0c;font-size:15px}
 .intro li b{margin-left:auto;white-space:nowrap}.intro li .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#2a210c;font-weight:800;font-size:13px;flex:none}
 .intro .ft{max-width:440px;width:100%;margin:0 auto;display:grid;gap:14px}.intro .dts{display:flex;justify-content:center;gap:8px}.intro .dts i{width:8px;height:8px;border-radius:50%;background:#2c281e}.intro .dts i.on{background:var(--gold);width:22px;border-radius:9px}
+.splash .spl{position:relative;width:190px;height:190px;margin:auto;perspective:600px}
+.splash .spl .spg{position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.35),transparent 65%);opacity:0;animation:spg 1.4s .2s ease forwards}
+.splash .spl img{position:relative;width:100%;height:100%;object-fit:contain;opacity:0;transform:rotateY(-110deg) scale(.55);animation:lgIn 1.15s .1s cubic-bezier(.2,.9,.25,1.15) forwards;filter:drop-shadow(0 0 18px rgba(212,175,55,.45))}
+.splash .spl .sh,.lcoin .f::after,.lcoin .b::after{content:'';position:absolute;inset:0;-webkit-mask-image:var(--lg);mask-image:var(--lg);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;background:linear-gradient(105deg,transparent 38%,rgba(255,248,214,.95) 50%,transparent 62%);background-size:260% 100%;background-position:130% 0;animation:sheen 3.8s 1.2s linear infinite;pointer-events:none}
+@keyframes lgIn{to{opacity:1;transform:none}}@keyframes spg{to{opacity:1}}
+@keyframes sheen{0%{background-position:130% 0}55%,100%{background-position:-30% 0}}
+.top .lg.lgi{background:none;border:0;box-shadow:none;width:44px;height:44px}.lgi img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 8px rgba(212,175,55,.4))}
+.logohero .stage3d{height:206px}
+.lcoin{width:168px;height:168px;position:relative;transform-style:preserve-3d;animation:lspin 12s ease-in-out infinite}
+.lcoin i,.lcoin .f,.lcoin .b{position:absolute;inset:0;background:var(--lg) center/contain no-repeat}
+.lcoin i{filter:brightness(.34) sepia(.6);transform:translateZ(calc(var(--z)*1px))}
+.lcoin .f{transform:translateZ(9px);backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 0 14px rgba(212,175,55,.35))}
+.lcoin .b{transform:rotateY(180deg) translateZ(9px);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+@keyframes lspin{0%{transform:rotateX(10deg) rotateY(-14deg)}35%{transform:rotateX(6deg) rotateY(14deg)}45%{transform:rotateX(6deg) rotateY(14deg)}78%{transform:rotateX(10deg) rotateY(374deg)}100%{transform:rotateX(10deg) rotateY(346deg)}}
+.orbit{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotateX(76deg);transform-style:preserve-3d;pointer-events:none}
+.orbit .rg{position:absolute;width:0;height:0;transform-style:preserve-3d;animation:orz 15s linear infinite}
+.orbit .rg b{position:absolute;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#ffe9a0;box-shadow:0 0 10px 3px rgba(255,214,90,.8);transform:rotate(var(--a)) translateX(116px)}
+.orbit.o2 .rg{animation-duration:23s;animation-direction:reverse}.orbit.o2 .rg b{width:5px;height:5px;margin:-2.5px;transform:rotate(var(--a)) translateX(134px);opacity:.8}
+@keyframes orz{to{transform:rotateZ(360deg)}}
+@media(prefers-reduced-motion:reduce){.lcoin,.orbit .rg,.splash .spl .sh,.lcoin .f::after{animation:none}}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 .tile{display:grid;gap:10px;padding:16px;text-align:left;cursor:pointer;border-radius:20px;border:1px solid var(--ln);background:linear-gradient(150deg,#1a1813,#0d0c0b);color:var(--ink)}
 .tile .ib{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,rgba(247,231,180,.18),rgba(212,175,55,.04));border:1px solid var(--ln2);box-shadow:0 6px 18px rgba(212,175,55,.12),inset 0 1px 0 rgba(255,240,200,.15)}
@@ -576,7 +597,7 @@ function trackView(v){
 function renderReg(){
  clearInterval(wmTimer);
  $('.nav').style.display='none';
- $('#top').innerHTML=`<div class="lg">${ic('crown')}</div><div class="nm"><b class="gt">${esc(S.brand.name)}</b><small>${esc(S.brand.tag)}</small></div>`;
+ $('#top').innerHTML=`<div class="lg lgi"><img src="${esc(LOGO())}" alt=""></div><div class="nm"><b class="gt">${esc(S.brand.name)}</b><small>${esc(S.brand.tag)}</small></div>`;
  $('#view').innerHTML=`<section class="card idcard fadein"><span class="badge">${ic('user','sm')} Ro‘yxatdan o‘tish</span><h2 class="gt">Xush kelibsiz!</h2><p class="mut" style="margin:0 0 14px">Boshlash uchun ism va telefon raqamingizni kiriting. Ular tarifingiz va to‘lovingizni tasdiqlash uchun kerak.</p>
  <form id="rf" class="ff" novalidate><label class="fl"><span>Ism va familiya</span><input id="rn" autocomplete="name" value="${esc(S.user.name)}" placeholder="Masalan: Aziz Karimov"></label>
  <label class="fl"><span>Telefon raqam</span><span class="ph-in"><b>+998</b><input id="rp" inputmode="tel" autocomplete="tel-national" placeholder="90 123 45 67" maxlength="12"></span></label>
@@ -605,7 +626,7 @@ function render(scroll){
  $('.nav').style.display='';
  const v=R.stack[R.stack.length-1]||{v:R.tab};
  trackView(v);
- $('#top').innerHTML=`<div class="lg">${ic('crown')}</div><div class="nm"><b class="gt">${esc(S.brand.name)}</b><small>${esc(S.brand.tag)}</small></div><button class="icb bell" data-h="${on(()=>go({v:'notes'}))}" aria-label="Xabarlar">${ic('bell')}${unread()?`<i class="dot">${unread()}</i>`:''}</button>${isAdm()?`<span class="chip on" data-h="${on(()=>{role='client';toast('Mijoz ko‘rinishi');render()})}">${ic('crown','sm dk')} Admin</span>`:`<span class="chip">${ic('user','sm')} ${esc(S.user.name)}</span>`}`;
+ $('#top').innerHTML=`<div class="lg lgi"><img src="${esc(LOGO())}" alt=""></div><div class="nm"><b class="gt">${esc(S.brand.name)}</b><small>${esc(S.brand.tag)}</small></div><button class="icb bell" data-h="${on(()=>go({v:'notes'}))}" aria-label="Xabarlar">${ic('bell')}${unread()?`<i class="dot">${unread()}</i>`:''}</button>${isAdm()?`<span class="chip on" data-h="${on(()=>{role='client';toast('Mijoz ko‘rinishi');render()})}">${ic('crown','sm dk')} Admin</span>`:`<span class="chip">${ic('user','sm')} ${esc(S.user.name)}</span>`}`;
  $('#nav').innerHTML=TABS.filter(t=>t[0]!=='cargo'||CG()).map(t=>`<button class="${R.tab===t[0]?'on':''}" data-h="${on(()=>tab(t[0]))}" aria-label="${t[2]}">${ic(t[1])}<span>${t[2]}</span></button>`).join('');
  const V=VIEWS[v.v]||VIEWS.home;
  $('#view').innerHTML=`<div class="fadein">${V(v)}</div>`;
@@ -656,6 +677,10 @@ function alist(arr,line,fields,make,title,tap){
 /* ---------- Ko‘rinishlar ---------- */
 const VIEWS={};
 
+const LOGO=()=>(S.brand&&S.brand.logo)||'logo.webp';
+const lgVar=()=>`--lg:url('${LOGO()}')`;
+function lgCoin(){const L=Array.from({length:7},(_,k)=>`<i style="--z:${-9+k*3}"></i>`).join('');const dots=n=>Array.from({length:n},(_,k)=>`<b style="--a:${Math.round(360/n*k)}deg"></b>`).join('');
+ return`<div class="orbit"><div class="rg">${dots(7)}</div></div><div class="orbit o2"><div class="rg">${dots(5)}</div></div><div class="lcoin" style="${lgVar()}">${L}<span class="f"></span><span class="b"></span></div><div class="glow"></div>`}
 function homeProg(LL,L){
  const has=!isAdm()&&okOrders().length>0&&ownedProgs().size>0;
  if(!has)return{has:false,bar:'',label:'Tariflarni ko‘rish',act:()=>{seg.courses='list';tab('courses')}};
@@ -680,7 +705,7 @@ VIEWS.home=()=>{
  const LP=L&&pById(L.cid),LL=LP&&LP.lessons.find(x=>x.id===L.lid);
  const HP=homeProg(LL,L);
  const resume=LL&&!HP.has?`<div class="mt"><button class="card ct tilt" data-h="${on(()=>go({v:'lesson',cid:L.cid,lid:L.lid}))}"><div class="thumb">${ic('play','lg')}</div><span><b>Davom etish</b><small>${esc(LP.title)} · ${esc(LL.title)}</small></span>${ic('play')}</button></div>`:'';
- return`<section class="card hero logohero tilt"><div class="stage3d"><div class="coin"><i class="f"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#2a210c" stroke-width="3" opacity=".8"/><path d="M33 52l12 11 15-20 15 20 12-11-5 30H38z" fill="#2a210c" opacity=".9"/><rect x="38" y="85" width="44" height="5" rx="2" fill="#2a210c" opacity=".9"/></svg></i>${[1,2,3,4].map(z=>`<i style="--z:${5-z*2}"></i>`).join('')}<i class="b"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#2a210c" stroke-width="3" opacity=".8"/><path d="M33 52l12 11 15-20 15 20 12-11-5 30H38z" fill="#2a210c" opacity=".9"/><rect x="38" y="85" width="44" height="5" rx="2" fill="#2a210c" opacity=".9"/></svg></i></div><div class="glow"></div></div><h1 class="gt">${esc(S.brand.name)}</h1><p>${esc(S.brand.tag)} ${CG()?'Tariflar, video darslar va yuklaringiz — bitta ilovada.':'Tariflar, video darslar va bonuslar — bitta ilovada.'}</p>${HP.bar}<button class="btn gold" data-h="${on(HP.act)}">${ic(HP.has?'play':'crown')} ${HP.label}</button></section>${promoBanner()}
+ return`<section class="card hero logohero tilt"><div class="stage3d">${lgCoin()}</div><h1 class="gt">${esc(S.brand.name)}</h1><p>${esc(S.brand.tag)} ${CG()?'Tariflar, video darslar va yuklaringiz — bitta ilovada.':'Tariflar, video darslar va bonuslar — bitta ilovada.'}</p>${HP.bar}<button class="btn gold" data-h="${on(HP.act)}">${ic(HP.has?'play':'crown')} ${HP.label}</button></section>${promoBanner()}
  ${resume}
  ${isAdm()?`<div class="stats"><div class="stat"><b class="gt">${wait}</b><small>Kutilayotgan to‘lov</small></div><div class="stat"><b class="gt">${S.msgs.length}</b><small>Xabarlar</small></div>${CG()?`<div class="stat"><b class="gt">${S.parcels.filter(p=>!p.rdate).length}</b><small>Yo‘ldagi yuk</small></div>`:`<div class="stat"><b class="gt">${(S.users||[]).length}</b><small>Mijozlar</small></div>`}</div>`:''}
  <div class="tiles">
@@ -1093,7 +1118,7 @@ VIEWS.settings=()=>{
  if(isAdm())return adminHome();
  after.push(()=>{const f=$('#pf');if(f){const pp=$('#pph');pp.oninput=()=>{pp.value=fmtPh(pp.value.replace(/\D/g,'').slice(0,9))};f.onsubmit=e=>{e.preventDefault();const n=$('#pn').value.trim();if(n.length>1)S.user.name=n;const d=pp.value.replace(/\D/g,'');if(d.length===9)S.user.phone='+998 '+fmtPh(d);{const pc=$('#pc');if(pc)S.user.cargo=pc.value.trim().toUpperCase()}const u=S.users.find(x=>x.id===S.user.id);if(u){u.name=S.user.name;u.phone=S.user.phone}save();render();toast('Saqlandi')}}});
  return`<div class="sec" style="margin-top:4px"><h2>Profil</h2></div>
- <form id="pf" class="card ff"><label class="fl"><span>Ism</span><input id="pn" value="${esc(S.user.name)}"></label><label class="fl"><span>Telefon</span><span class="ph-in"><b>+998</b><input id="pph" inputmode="tel" maxlength="12" value="${esc(String(S.user.phone||'').replace(/^\+998\s?/,''))}"></span></label>${CG()?`<label class="fl"><span>Kargo ID</span><input id="pc" value="${esc(S.user.cargo)}" placeholder="AK-1024"></label>`:''}<div class="row sm mut">${ic('user','sm')} Telegram ID: ${esc(S.user.id)} · versiya 12.12-g‘oyalar</div><button class="btn gold w" type="submit">${ic('check','dk')} Saqlash</button></form>
+ <form id="pf" class="card ff"><label class="fl"><span>Ism</span><input id="pn" value="${esc(S.user.name)}"></label><label class="fl"><span>Telefon</span><span class="ph-in"><b>+998</b><input id="pph" inputmode="tel" maxlength="12" value="${esc(String(S.user.phone||'').replace(/^\+998\s?/,''))}"></span></label>${CG()?`<label class="fl"><span>Kargo ID</span><input id="pc" value="${esc(S.user.cargo)}" placeholder="AK-1024"></label>`:''}<div class="row sm mut">${ic('user','sm')} Telegram ID: ${esc(S.user.id)} · versiya 12.12-logo</div><button class="btn gold w" type="submit">${ic('check','dk')} Saqlash</button></form>
  <div class="sec"><h2>Mening xaridlarim</h2></div>
  ${myOrders().map(o=>{const t=o.kind==='tariff'?tById(o.ref):pById(o.ref);const nm=t?(o.kind==='tariff'?t.name+' '+t.sub:t.title):'Buyurtma';return`<div class="ali">${ic('book')}<span class="t"><b>${esc(nm)}</b><small>${o.kind==='tariff'?'Tarif':'Dastur'} · ${fd(o.date)} · kod ${esc(o.code||'—')}${o.status==='no'&&o.reason?'<br>Sabab: '+esc(o.reason):''}</small></span>${o.status==='ok'?'<span class="badge ok">Faol</span>':o.status==='wait'?'<span class="badge w">Tekshirilmoqda</span>':'<span class="badge bad">Rad etildi</span>'}</div>`}).join('<div style="height:8px"></div>')||'<p class="empty">Xaridlar yo‘q</p>'}
  ${inviteBox()}
@@ -1183,9 +1208,16 @@ VIEWS['a-analytics']=()=>{
  <div class="card mt"><div class="an-h"><h3 class="gt">Qurilmalar</h3></div>${hb(A.plat.map(([l,n])=>[l==='tdesktop'?'Telegram Desktop':l==='ios'?'iPhone / iPad':l==='android'?'Android':l==='web'?'Brauzer':l,n]))}</div>
  <div class="card mt"><div class="an-h"><h3 class="gt">Do‘st taklif qilish</h3></div><div class="kv" style="margin-top:10px"><span>Taklif orqali kelgan</span><b>${A.ref.inv}</b><span></span><span>Ulardan xarid qilgan</span><b>${A.ref.paid}</b><span></span></div></div>`;
 };
+function readLogo(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+ const enc=m=>{const k=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const g=c.getContext('2d');g.drawImage(im,0,0,c.width,c.height);
+  try{const d=g.getImageData(0,0,c.width,c.height),a=d.data,W=c.width,H=c.height;const px=(x,y)=>{const i=(y*W+x)*4;return a[i+3]<10?0:Math.max(a[i],a[i+1],a[i+2])};
+   if(Math.max(px(0,0),px(W-1,0),px(0,H-1),px(W-1,H-1))<40){for(let i=0;i<a.length;i+=4){const m=Math.max(a[i],a[i+1],a[i+2]);const al=Math.min(1,Math.max(0,(m-10)/60));const dv=Math.max(al,.35);a[i]=Math.min(255,a[i]/dv);a[i+1]=Math.min(255,a[i+1]/dv);a[i+2]=Math.min(255,a[i+2]/dv);a[i+3]=Math.round(al*a[i+3])}g.putImageData(d,0,0)}}catch(e){}
+  let o=c.toDataURL('image/webp',.85);if(!o.startsWith('data:image/webp'))o=c.toDataURL('image/png');return o};
+ let o=enc(460);if(o.length>260000)o=enc(340);res(o)};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
 VIEWS['a-general']=()=>{
+ after.push(()=>{const f=document.getElementById('lgf');if(f)f.onchange=async()=>{const file=f.files[0];if(!file)return;try{S.brand.logo=await readLogo(file);save();render();toast('Logotip yangilandi')}catch(e){toast('Rasmni o‘qib bo‘lmadi')}}});
  const o={name:S.brand.name,tag:S.brand.tag,bot:S.cargo.bot,stages:S.stages,cats:S.cats,pin:S.admin.pin,ids:S.admin.ids};
- return backBtn('Umumiy')+`<div class="card"><div class="kv"><span>Nom</span><b>${esc(o.name)}</b><span></span><span>Kargo bot</span><b>${esc(o.bot)}</b><span></span><span>Bosqichlar</span><b>${o.stages.length} ta</b><span></span><span>Toifalar</span><b>${o.cats.length} ta</b><span></span><span>Admin ID’lar</span><b>${esc(o.ids||'—')}</b><span></span></div>
+ return backBtn('Umumiy')+`<div class="card" style="text-align:center"><img src="${esc(LOGO())}" alt="" style="width:132px;height:132px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(212,175,55,.35))"><p class="mut sm" style="margin:8px 0 12px">${S.brand.logo?'Logotip: o‘zingiz yuklagan':'Logotip: standart'}</p><label class="up">${ic('upload','sm')} Logotip yuklash<input id="lgf" type="file" accept="image/*" hidden></label>${S.brand.logo?`<button class="btn w mt" data-h="${on(()=>{delete S.brand.logo;save();render();toast('Standart logotip qaytarildi')})}">Standart logotipga qaytarish</button>`:''}<p class="note" style="margin-top:10px">Eng yaxshisi — kvadrat, qora yoki shaffof fonli rasm. Qora fon avtomatik olib tashlanadi.</p></div><div class="card mt"><div class="kv"><span>Nom</span><b>${esc(o.name)}</b><span></span><span>Kargo bot</span><b>${esc(o.bot)}</b><span></span><span>Bosqichlar</span><b>${o.stages.length} ta</b><span></span><span>Toifalar</span><b>${o.cats.length} ta</b><span></span><span>Admin ID’lar</span><b>${esc(o.ids||'—')}</b><span></span></div>
  <button class="btn gold w mt" data-h="${on(()=>form('Umumiy sozlamalar',[{k:'name',l:'Ilova nomi',req:1},{k:'tag',l:'Shior / tavsif'},{k:'bot',l:'«ID olish» bot havolasi',ph:'https://t.me/...'},{k:'stages',l:'Reys bosqichlari',t:'lines'},{k:'cats',l:'Do‘kon toifalari',t:'lines'},...(SRV?[]:[{k:'pin',l:'Admin PIN'}]),{k:'ids',l:'Admin Telegram ID’lari',ph:'123456789, 987654321'}],o,x=>{S.brand.name=x.name;S.brand.tag=x.tag;S.cargo.bot=x.bot;S.stages=x.stages.length?x.stages:S.stages;S.cats=x.cats;if(!SRV)S.admin.pin=x.pin;S.admin.ids=x.ids;if(SRV)api('admins.set',{ids:x.ids}).then(r=>{if(r.ids){S.admin.ids=r.ids;render()}})}))}">${ic('edit','dk')} Tahrirlash</button></div>`;
 };
 const TF_BASE=()=>[{k:'name',l:'Nomi',req:1},{k:'sub',l:'Qo‘shimcha nom (TARIFI / KURS)'},{k:'slogan',l:'Shior'},{k:'price',l:'Narx',ph:'299 000'},{k:'unit',l:'Birligi',ph:'so‘m'},{k:'old',l:'Eski narx (chizilgan)',ph:'300$'},{k:'badge',l:'Belgi matni',ph:'14 ta dastur o‘rgatiladi'},{k:'style',l:'Ko‘rinish',t:'select',o:[['light','Och'],['dark','Qora premium']]},{k:'items',l:'Mavzular ro‘yxati',t:'lines'},{k:'programs',l:'Ichidagi video dasturlar',t:'checks',o:S.programs.map(p=>[p.id,p.title])},{k:'contact',l:'Aloqa muddati matni',t:'textarea',rows:2}];
@@ -1408,7 +1440,7 @@ function srvImportSheet(){
   if(addC)save();closeSheet();acReset();toast(bad?('Xato: '+bad+' ('+done+' ta yuklandi)'):done+' ta kontakt yuklandi')};
 }
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#070707');tg.setBackgroundColor('#070707');tg.disableVerticalSwipes&&tg.disableVerticalSwipes();tg.BackButton.onClick(()=>{if($('#sheet').classList.contains('open'))closeSheet();else back()});const u=tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u){S.user.id=String(u.id);if(!S.user.name)S.user.name=u.first_name||'';save()}}catch(e){}}
-$('#spName').textContent=S.brand.name;$('#spTag').textContent=S.brand.tag;
+$('#spName').textContent=S.brand.name;(()=>{const im=$('#spLogo');if(im&&S.brand.logo)im.src=S.brand.logo;$('#spl').style.setProperty('--lg',`url('${LOGO()}')`)})();$('#spTag').textContent=S.brand.tag;
 ensureContacts();applyOwnerContent();applyOwnerV3();applyContactsV4();applyContactPacks();applyContactNest();
 function showIntro(){
  if(S.seenIntro||(S.user&&S.user.reg)||document.getElementById('intro'))return;
@@ -1423,7 +1455,7 @@ function showIntro(){
   el.querySelector('#inSk').onclick=done;el.querySelector('#inNx').onclick=()=>{if(i<sl.length-1){i++;draw()}else done()}};
  draw();
 }
-const startApp=()=>{render();trackOpen();showIntro()};
+const startApp=()=>{render();trackOpen();setTimeout(showIntro,matchMedia('(prefers-reduced-motion: reduce)').matches?300:1700)};
 if(SRV&&S.srvOk&&S.user&&S.user.id){SA=!!S.srvAdm;startApp();srvBoot().then(()=>{if(SRVERR)toast(SRVERR);if(!$('#sheet').classList.contains('open'))render();setInterval(()=>{if(!document.hidden&&!$('#sheet').classList.contains('open')&&!/lesson|a-/.test(JSON.stringify(R.stack[R.stack.length-1]||'')))srvRefresh()},120000)},()=>{})}
 else if(SRV){$('#view').innerHTML='<p class="empty" style="margin-top:40vh">Yuklanmoqda…</p>';srvBoot().then(()=>{if(SRVERR)toast(SRVERR);startApp();setInterval(()=>{if(!document.hidden&&!$('#sheet').classList.contains('open')&&!/lesson|a-/.test(JSON.stringify(R.stack[R.stack.length-1]||'')))srvRefresh()},120000)},()=>startApp())}else startApp();
 setTimeout(()=>$('#splash').classList.add('hide'),matchMedia('(prefers-reduced-motion: reduce)').matches?200:1500);
