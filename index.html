@@ -738,7 +738,7 @@ VIEWS.courses=()=>{
  const pp=(S.programs.find(p=>p.price)||{}).price||'';
  return segH+S.tariffs.map(tariffCard).join('<div style="height:16px"></div>')+
  `<section class="card tilt" style="margin-top:20px"><div class="row" style="flex-wrap:nowrap">${ic('crown','lg')}<div><h2 class="gt" style="font-size:26px">ALOHIDA DASTURLAR</h2><small class="mut">O‘zingizga kerakli mavzuni alohida o‘rganishingiz mumkin!</small></div></div><div class="kv2"><span class="mut">Har bir dastur narxi</span><b class="gt">${esc(pp)}</b></div></section><div style="height:10px"></div>`+
- S.programs.map(progCard).join('')+
+ S.programs.filter(p=>p.price).map(progCard).join('')+
  `<p class="note">${ic('shield','sm')} Videolar yuklab olinmaydi va ulashilmaydi: har bir darsda sizning ID’ingiz bilan suv belgisi bor.</p>`;
 };
 VIEWS.tariff=({id})=>{
@@ -877,6 +877,32 @@ const CS=[
  [['Teri parvarishi','Dekorativ kosmetika','Sertifikatli mahsulotlar'],'Guangzhou','24 dona'],
  [['Sport kostyumlar','Futbolkalar','O‘z brendingiz ostida'],'Shenzhen','30 dona'],
  [['Sviterlar','Trikotaj kiyimlar','Kuz-qish mavsumi'],'Changshu','50 dona']];
+function applyOwnerContent(){
+ if(S.ownerV2)return;S.ownerV2=true;
+ const PR='99 000 so‘m';
+ const lt=a=>a.map((t,i)=>({id:uid(),title:t,dur:['12:40','18:05','15:20'][i%3],video:'',desc:''}));
+ const hasVid=p=>(p.lessons||[]).some(l=>l.video);
+ const upsert=(id,title,desc,price,les)=>{let p=S.programs.find(x=>x.id===id);
+  if(!p){S.programs.push({id,title,desc,price,lessons:lt(les)});return}
+  p.title=title;p.desc=desc;p.price=price;if(!hasVid(p))p.lessons=lt(les)};
+ upsert('p5','Kargo bilan ishlash','Kargo bilan ishlash: tovar qo‘lingizga kelguniga qadar. Bonus dars.','',['Kargo ID va ombor manzili','Trek raqam va yukni kuzatish','Yukni qabul qilish va tekshirish']);
+ const pz=S.programs.find(x=>x.id==='p6');if(pz){pz.desc='Buyurtmani boshidan oxirigacha to‘g‘ri rasmiylashtirish. Kurator nazorati bilan.'}
+ const pw=S.programs.find(x=>x.id==='p7');if(pw){pw.desc='WeChat’ni ochish (ro‘yxatdan o‘tish), sotuvchilar bilan yozishish va muzokara.'}
+ for(let i=1;i<=6;i++)upsert('p'+(9+i),'Sirli dastur '+i,'ID kontaktlarni topish yo‘llari (yopiq dastur). Nomi va videolarini admin kiritadi.','',['Kirish','Asosiy usul','Amaliyot']);
+ upsert('p16','Zavodlar bilan ishlash','Xitoy zavodlari bilan to‘g‘ridan-to‘g‘ri ishlash: narx, partiya va shartlar. Bonus dars.','',['Zavod topish','Muzokara va shartlar','Buyurtma va nazorat']);
+ // eski namuna bonuslar olib tashlanadi, egasi aytgan bonuslar qo'shiladi
+ const drop=['b3','b4'];S.bonuses=S.bonuses.filter(b=>!drop.includes(b.id));S.tariffs.forEach(t=>t.bonuses=(t.bonuses||[]).filter(b=>!drop.includes(b)));
+ const addB=b=>{if(!S.bonuses.find(x=>x.id===b.id))S.bonuses.push(Object.assign({kind:'info',desc:'',body:'',url:'',percent:0,programs:[]},b))};
+ addB({id:'bk',name:'Kargo bilan ishlash',kind:'program',desc:'Tovar qo‘lingizga kelguniga qadar kargo bilan ishlashni o‘rganasiz',programs:['p5']});
+ addB({id:'bz',name:'Kurator bilan Zoom uchrashuv',kind:'info',desc:'Kurator bilan jonli suhbat va savol-javob',body:'Kurator bilan Zoom orqali uchrashasiz: savollaringizga javob olasiz. Uchrashuv vaqti va havolasini kurator yuboradi.',url:''});
+ addB({id:'bn',name:'Nazoratda tovar zakaz qilish',kind:'info',desc:'Zakaz urish bosqichida kurator yoningizda',body:'Tovarni zakaz qilayotganda Zoom orqali kurator zakaz bosqichini nazorat qilib turadi. Xato yoki kamchilik chiqsa, o‘sha zahoti birga hal qilinadi.',url:''});
+ addB({id:'bf',name:'Zavodlar bilan ishlash',kind:'program',desc:'Xitoy zavodlari bilan to‘g‘ridan-to‘g‘ri ishlash',programs:['p16']});
+ const T=(id,o)=>{const t=S.tariffs.find(x=>x.id===id);if(t)Object.assign(t,o)};
+ T('t1',{items:['Taobao','Pinduoduo','1688','Tmall','Zakaz urish 0 dan to mukammalikacha','Bonus: Kargo bilan ishlash — tovar qo‘lingizga kelguniga qadar','Kurator bilan Zoom uchrashuv','Nazoratda tovar zakaz qilish'],programs:['p1','p2','p3','p4','p6'],bonuses:['bk','bz','bn']});
+ T('t2',{items:['WeChat ochish (darsliklar)','WeChat albom ochish','WeChat bilan ishlash uchun 150 ta ID','Alipay ro‘yxatdan o‘tish','Bonus: Kargo bilan ishlash','Kurator bilan Zoom — nazorat men bilan'],programs:['p7','p8','p9','p6'],bonuses:['b1','bk','bz','bn']});
+ T('t3',{items:['WeChat ro‘yxatdan o‘tish — to‘liq o‘rgatiladi','«O‘zim uchun» tarifidagi barcha dasturlar: Taobao, Pinduoduo, 1688, Tmall','6 ta sirli dastur — ID kontaktlarni topish','5 000+ ta’minotchi kontakti beriladi','Zavodlar bilan ishlash','Kargo bilan ishlash','Natija: do‘kon ochish, optomchilar bilan ishlash yoki tovarni o‘zingiz olib kelib tarqatish'],programs:['p1','p2','p3','p4','p6','p7','p8','p9','p10','p11','p12','p13','p14','p15'],bonuses:['b1','b2','bk','bf']});
+ save();
+}
 function ensureContacts(){
  if(S.contactSeed)return;S.contactSeed=true;
  S.contacts.forEach(c=>{
@@ -957,7 +983,7 @@ VIEWS.settings=()=>{
  if(isAdm())return adminHome();
  after.push(()=>{const f=$('#pf');if(f){const pp=$('#pph');pp.oninput=()=>{pp.value=fmtPh(pp.value.replace(/\D/g,'').slice(0,9))};f.onsubmit=e=>{e.preventDefault();const n=$('#pn').value.trim();if(n.length>1)S.user.name=n;const d=pp.value.replace(/\D/g,'');if(d.length===9)S.user.phone='+998 '+fmtPh(d);{const pc=$('#pc');if(pc)S.user.cargo=pc.value.trim().toUpperCase()}const u=S.users.find(x=>x.id===S.user.id);if(u){u.name=S.user.name;u.phone=S.user.phone}save();render();toast('Saqlandi')}}});
  return`<div class="sec" style="margin-top:4px"><h2>Profil</h2></div>
- <form id="pf" class="card ff"><label class="fl"><span>Ism</span><input id="pn" value="${esc(S.user.name)}"></label><label class="fl"><span>Telefon</span><span class="ph-in"><b>+998</b><input id="pph" inputmode="tel" maxlength="12" value="${esc(String(S.user.phone||'').replace(/^\+998\s?/,''))}"></span></label>${CG()?`<label class="fl"><span>Kargo ID</span><input id="pc" value="${esc(S.user.cargo)}" placeholder="AK-1024"></label>`:''}<div class="row sm mut">${ic('user','sm')} Telegram ID: ${esc(S.user.id)} · versiya 11.12-20:20</div><button class="btn gold w" type="submit">${ic('check','dk')} Saqlash</button></form>
+ <form id="pf" class="card ff"><label class="fl"><span>Ism</span><input id="pn" value="${esc(S.user.name)}"></label><label class="fl"><span>Telefon</span><span class="ph-in"><b>+998</b><input id="pph" inputmode="tel" maxlength="12" value="${esc(String(S.user.phone||'').replace(/^\+998\s?/,''))}"></span></label>${CG()?`<label class="fl"><span>Kargo ID</span><input id="pc" value="${esc(S.user.cargo)}" placeholder="AK-1024"></label>`:''}<div class="row sm mut">${ic('user','sm')} Telegram ID: ${esc(S.user.id)} · versiya 11.12-20:40</div><button class="btn gold w" type="submit">${ic('check','dk')} Saqlash</button></form>
  <div class="sec"><h2>Mening xaridlarim</h2></div>
  ${myOrders().map(o=>{const t=o.kind==='tariff'?tById(o.ref):pById(o.ref);const nm=t?(o.kind==='tariff'?t.name+' '+t.sub:t.title):'Buyurtma';return`<div class="ali">${ic('book')}<span class="t"><b>${esc(nm)}</b><small>${o.kind==='tariff'?'Tarif':'Dastur'} · ${fd(o.date)} · kod ${esc(o.code||'—')}${o.status==='no'&&o.reason?'<br>Sabab: '+esc(o.reason):''}</small></span>${o.status==='ok'?'<span class="badge ok">Faol</span>':o.status==='wait'?'<span class="badge w">Tekshirilmoqda</span>':'<span class="badge bad">Rad etildi</span>'}</div>`}).join('<div style="height:8px"></div>')||'<p class="empty">Xaridlar yo‘q</p>'}
  ${inviteBox()}
@@ -986,7 +1012,7 @@ function adminHome(){
  <div class="amenu mt">${M.filter(m=>CG()||!['a-countries','a-flights','a-parcels'].includes(m[0])).map(m=>tileB(m[1],m[2],m[3],()=>go({v:m[0]}))).join('')}</div>
  <div class="row g mt"><button class="btn" style="flex:1" data-h="${on(()=>{role='client';tab('home')})}">${ic('exit')} Mijoz rejimi</button><button class="btn danger" data-h="${on(resetDemo)}">${ic('trash')} Demo’ni tiklash</button></div>`;
 }
-let rs=0;function resetDemo(){if(Date.now()-rs>3000){rs=Date.now();toast('Tasdiqlash uchun yana bir marta bosing');return}S=seed();fill();ensureContacts();save();role='client';tab('home');toast('Namuna ma’lumotlar tiklandi')}
+let rs=0;function resetDemo(){if(Date.now()-rs>3000){rs=Date.now();toast('Tasdiqlash uchun yana bir marta bosing');return}S=seed();fill();ensureContacts();applyOwnerContent();save();role='client';tab('home');toast('Namuna ma’lumotlar tiklandi')}
 const BONUS_O=()=>S.bonuses.map(b=>[b.id,b.name]);
 const COUNTRY_O=()=>S.countries.map(c=>[c.code,c.name]);
 const STAGE_O=()=>S.stages.map((s,i)=>[i,s]);
@@ -1140,7 +1166,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 /* ---------- Ishga tushirish ---------- */
 if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#070707');tg.setBackgroundColor('#070707');tg.disableVerticalSwipes&&tg.disableVerticalSwipes();tg.BackButton.onClick(()=>{if($('#sheet').classList.contains('open'))closeSheet();else back()});const u=tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u){S.user.id=String(u.id);if(!S.user.name)S.user.name=u.first_name||'';save()}}catch(e){}}
 $('#spName').textContent=S.brand.name;$('#spTag').textContent=S.brand.tag;
-ensureContacts();render();trackOpen();
+ensureContacts();applyOwnerContent();render();trackOpen();
 setTimeout(()=>$('#splash').classList.add('hide'),matchMedia('(prefers-reduced-motion: reduce)').matches?200:2100);
 }
 </script>
