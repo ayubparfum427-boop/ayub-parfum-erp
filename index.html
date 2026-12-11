@@ -1130,7 +1130,7 @@ VIEWS.settings=()=>{
  if(isAdm())return adminHome();
  after.push(()=>{const f=$('#pf');if(f){const pp=$('#pph');pp.oninput=()=>{pp.value=fmtPh(pp.value.replace(/\D/g,'').slice(0,9))};f.onsubmit=e=>{e.preventDefault();const n=$('#pn').value.trim();if(n.length>1)S.user.name=n;const d=pp.value.replace(/\D/g,'');if(d.length===9)S.user.phone='+998 '+fmtPh(d);{const pc=$('#pc');if(pc)S.user.cargo=pc.value.trim().toUpperCase()}const u=S.users.find(x=>x.id===S.user.id);if(u){u.name=S.user.name;u.phone=S.user.phone}save();render();toast('Saqlandi')}}});
  return`<div class="sec" style="margin-top:4px"><h2>Profil</h2></div>
- <form id="pf" class="card ff"><label class="fl"><span>Ism</span><input id="pn" value="${esc(S.user.name)}"></label><label class="fl"><span>Telefon</span><span class="ph-in"><b>+998</b><input id="pph" inputmode="tel" maxlength="12" value="${esc(String(S.user.phone||'').replace(/^\+998\s?/,''))}"></span></label>${CG()?`<label class="fl"><span>Kargo ID</span><input id="pc" value="${esc(S.user.cargo)}" placeholder="AK-1024"></label>`:''}<div class="row sm mut">${ic('user','sm')} Telegram ID: ${esc(S.user.id)} · versiya 12.12-premium</div><button class="btn gold w" type="submit">${ic('check','dk')} Saqlash</button></form>
+ <form id="pf" class="card ff"><label class="fl"><span>Ism</span><input id="pn" value="${esc(S.user.name)}"></label><label class="fl"><span>Telefon</span><span class="ph-in"><b>+998</b><input id="pph" inputmode="tel" maxlength="12" value="${esc(String(S.user.phone||'').replace(/^\+998\s?/,''))}"></span></label>${CG()?`<label class="fl"><span>Kargo ID</span><input id="pc" value="${esc(S.user.cargo)}" placeholder="AK-1024"></label>`:''}<div class="row sm mut">${ic('user','sm')} Telegram ID: ${esc(S.user.id)} · versiya 12.12-tez2</div><button class="btn gold w" type="submit">${ic('check','dk')} Saqlash</button></form>
  <div class="sec"><h2>Mening xaridlarim</h2></div>
  ${myOrders().map(o=>{const t=o.kind==='tariff'?tById(o.ref):pById(o.ref);const nm=t?(o.kind==='tariff'?t.name+' '+t.sub:t.title):'Buyurtma';return`<div class="ali">${ic('book')}<span class="t"><b>${esc(nm)}</b><small>${o.kind==='tariff'?'Tarif':'Dastur'} · ${fd(o.date)} · kod ${esc(o.code||'—')}${o.status==='no'&&o.reason?'<br>Sabab: '+esc(o.reason):''}</small></span>${o.status==='ok'?'<span class="badge ok">Faol</span>':o.status==='wait'?'<span class="badge w">Tekshirilmoqda</span>':'<span class="badge bad">Rad etildi</span>'}</div>`}).join('<div style="height:8px"></div>')||'<p class="empty">Xaridlar yo‘q</p>'}
  ${inviteBox()}
@@ -1345,7 +1345,7 @@ var SRV_URL='https://vpzhlmpsxoxaumtsvroy.supabase.co/functions/v1/dm-api';
 var SRV=!!(tg&&tg.initData),SA=false,SRVERR='',DEVSEEN=0,DEVRES=0,cqt=0;
 const PUBK=['brand','pay','info','cargo','stages','cats','bonuses','programs','tariffs','countries','flights','feat','promo'];
 async function api(a,body){
- try{const r=await fetch(SRV_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({a,initData:tg.initData},body||{}))});
+ try{const r=await fetch(SRV_URL,{method:'POST',headers:{'content-type':'application/json','x-region':'ap-northeast-2'},body:JSON.stringify(Object.assign({a,initData:tg.initData},body||{}))});
   let j={};try{j=await r.json()}catch(e){}if(!r.ok&&!j.err)j.err='Server xatosi ('+r.status+')';return j}
  catch(e){return{err:'Internet yoki server bilan aloqa yo‘q'}}
 }
@@ -1357,8 +1357,8 @@ function buildAn(ev){
   else{a.views[view]=(a.views[view]||0)+1;if(item)a.items[item]=(a.items[item]||0)+1;if(view==='courses/list'||/^tariff:/.test(item||''))a.f.tariff[uid]=1}});
  return a;
 }
-function applyBoot(r){
- if(r.config){PUBK.forEach(k=>{if(r.config[k]!==undefined)S[k]=r.config[k]});fill()}
+function applyBoot(r,noCfg){
+ if(r.config&&!noCfg){PUBK.forEach(k=>{if(r.config[k]!==undefined)S[k]=r.config[k]});fill()}
  const m=r.me||{};
  S.user=Object.assign(S.user||{},{id:m.id,name:m.name||r.tgName||'',phone:m.phone||'',reg:!!(m.name&&m.phone)||!!r.admin,done:m.done||{},last:m.last||null});
  S.orders=r.orders||[];S.notes=r.notes||[];S.contacts=[];S.srvOk=true;S.srvAdm=!!r.admin;
@@ -1375,9 +1375,18 @@ async function srvBoot(){
  const first=SA&&!r.config;
  applyBoot(r);
  if(first){await srvPush(true)}
- if(SA){const a=await api('an');S.an=buildAn(a.ev);if(!S.anReal){S.anReal=true;S.an.demo=false}}
+ if(SA){api('an').then(a=>{if(a&&a.ev){S.an=buildAn(a.ev);if(!S.anReal){S.anReal=true;S.an.demo=false}if(/a-analytics/.test(JSON.stringify(R.stack[R.stack.length-1]||'')))render()}})}
 }
-async function srvRefresh(){const r=await api('boot');if(r.err){toast(r.err);return}const keep=S.an;applyBoot(r);if(SA&&keep)S.an=keep;render()}
+async function srvRefresh(){const r=await api('boot');if(r.err){toast(r.err);return}const keep=S.an;applyBoot(r,SA&&role==='admin');if(SA&&keep)S.an=keep;render()}
+var SYNCSIG=null,SYNCBUSY=false;
+async function srvSync(force){
+ if(SYNCBUSY||(document.hidden&&!force))return;SYNCBUSY=true;
+ try{const r=await api('sync');if(r&&r.sig){
+  if(SYNCSIG===null)SYNCSIG=r.sig;
+  else if(SYNCSIG!==r.sig){const ae=document.activeElement;const busy=$('#sheet').classList.contains('open')||/lesson/.test(JSON.stringify(R.stack[R.stack.length-1]||''))||(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName));
+   if(!busy){SYNCSIG=r.sig;await srvRefresh()}}}}catch(e){}
+ SYNCBUSY=false}
+function srvStartSync(){setInterval(()=>srvSync(false),10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)srvSync(true)});srvSync(true)}
 var ctm=0,csig='',mtm=0,msig='';
 function srvDirty(){
  if(!SRV||SRVERR)return;
@@ -1386,7 +1395,7 @@ function srvDirty(){
 }
 async function srvPush(force){
  const c={};PUBK.forEach(k=>c[k]=S[k]);const sig=JSON.stringify(c);if(!force&&sig===csig)return;
- const r=await api('config.save',{config:c});if(r.err)toast('Serverga saqlanmadi: '+r.err);else csig=sig;
+ const r=await api('config.save',{config:c});if(r.err)toast('Serverga saqlanmadi: '+r.err);else{csig=sig;SYNCSIG=null}
 }
 async function srvMeSave(){
  if(!S.user||!S.user.reg)return;const u=me();
@@ -1467,8 +1476,8 @@ function showIntro(){
  draw();
 }
 const startApp=()=>{render();trackOpen();setTimeout(showIntro,matchMedia('(prefers-reduced-motion: reduce)').matches?300:1700)};
-if(SRV&&S.srvOk&&S.user&&S.user.id){SA=!!S.srvAdm;startApp();srvBoot().then(()=>{if(SRVERR)toast(SRVERR);if(!$('#sheet').classList.contains('open'))render();setInterval(()=>{if(!document.hidden&&!$('#sheet').classList.contains('open')&&!/lesson|a-/.test(JSON.stringify(R.stack[R.stack.length-1]||'')))srvRefresh()},120000)},()=>{})}
-else if(SRV){$('#view').innerHTML='<p class="empty" style="margin-top:40vh">Yuklanmoqda…</p>';srvBoot().then(()=>{if(SRVERR)toast(SRVERR);startApp();setInterval(()=>{if(!document.hidden&&!$('#sheet').classList.contains('open')&&!/lesson|a-/.test(JSON.stringify(R.stack[R.stack.length-1]||'')))srvRefresh()},120000)},()=>startApp())}else startApp();
+if(SRV&&S.srvOk&&S.user&&S.user.id){SA=!!S.srvAdm;startApp();srvBoot().then(()=>{if(SRVERR)toast(SRVERR);if(!$('#sheet').classList.contains('open'))render();srvStartSync()},()=>{})}
+else if(SRV){$('#view').innerHTML='<p class="empty" style="margin-top:40vh">Yuklanmoqda…</p>';srvBoot().then(()=>{if(SRVERR)toast(SRVERR);startApp();srvStartSync()},()=>startApp())}else startApp();
 setTimeout(()=>$('#splash').classList.add('hide'),matchMedia('(prefers-reduced-motion: reduce)').matches?200:1500);
 }
 </script>
