@@ -864,9 +864,28 @@ VIEWS.bonuspack=({id})=>{const b=S.bonuses.find(x=>x.id===id);if(!b)return backB
 
 /* Bonuslar */
 const CATI={'Kiyim':['👗','#3b2a14','#d4af37'],'Sumka':['👜','#2e1d1d','#e0a96d'],'Poyabzal':['👟','#1c2a33','#8fc7e8'],'Aksessuar':['💍','#2b2336','#c9a6ff'],'Bolalar kiyimi':['🧸','#1f3326','#9be3a8'],'Kosmetika':['💄','#3a1f2a','#ff9ec2']};
+const PIC={
+bag:'<path d="M22 26c0-10 5-16 10-16s10 6 10 16"/><path d="M14 26h36l3 28H11z"/><path d="M26 36c0 4 3 6 6 6s6-2 6-6"/>',
+dress:'<path d="M24 8l4 7q4 4 8 0l4-7 5 13-7 8 10 27H16l10-27-7-8z"/><path d="M26 29h12"/>',
+coat:'<path d="M22 8l10 7 10-7 14 10-6 12-6-4v30H20V26l-6 4-6-12z"/><path d="M32 15v39M38 30h0"/>',
+shirt:'<path d="M22 8L8 18l6 10 6-4v30h24V24l6 4 6-10L42 8q-10 8-20 0z"/>',
+pants:'<path d="M18 8h28l4 48H36l-4-28-4 28H14z"/><path d="M18 14h28"/>',
+sneaker:'<path d="M8 42V30q12 0 16-9l6 5q6 5 16 7 10 3 10 12v4H8z"/><path d="M8 46h48M28 30l4 4M34 33l4 4"/>',
+shoe:'<path d="M10 44V18h12v14q10 4 24 8 8 3 8 8v2H10z"/><path d="M10 50h44"/>',
+watch:'<circle cx="32" cy="32" r="12"/><path d="M26 20l2-12h8l2 12M26 44l2 12h8l2-12M32 32v-7M32 32l5 2"/>',
+glasses:'<circle cx="18" cy="34" r="9"/><circle cx="46" cy="34" r="9"/><path d="M27 32q5-4 10 0M9 32l-3-8M55 32l3-8"/>',
+scarf:'<path d="M12 16q20-10 40 0v12q-20-10-40 0z"/><path d="M36 24l4 30H28l-2-28"/><path d="M28 54v4M32 54v4M36 54v4M40 54v4"/>',
+ring:'<circle cx="32" cy="40" r="14"/><path d="M26 18l6-8 6 8-6 8z"/>',
+belt:'<rect x="6" y="24" width="52" height="16" rx="3"/><rect x="26" y="21" width="12" height="22" rx="2"/><path d="M32 28v8"/>',
+wallet:'<rect x="8" y="16" width="48" height="34" rx="5"/><path d="M8 26h48"/><rect x="40" y="32" width="16" height="10" rx="3"/>',
+lip:'<path d="M24 56V34h16v22z"/><path d="M27 34V22h10v12M27 22l5-14 5 14"/>',
+bear:'<circle cx="32" cy="36" r="16"/><circle cx="17" cy="20" r="6"/><circle cx="47" cy="20" r="6"/><circle cx="26" cy="33" r="1.6"/><circle cx="38" cy="33" r="1.6"/><path d="M29 41q3 3 6 0"/>',
+tag:'<path d="M10 10h24l22 22-24 24L10 34z"/><circle cx="22" cy="22" r="3"/>'};
+const PMAP=[[/hamyon|portfel/i,'wallet'],[/sumka/i,'bag'],[/krossovka|kedlar|sport poyabzal/i,'sneaker'],[/tufli|botinka|poyabzal/i,'shoe'],[/kurtka|palto|parka|bomber/i,'coat'],[/ko‘ylak|yubka/i,'dress'],[/shim/i,'pants'],[/kostyum|bluzka|futbolka|sviter|trikotaj|kardigan|pijama|bolalar set/i,'shirt'],[/bolalar/i,'bear'],[/soat/i,'watch'],[/ko‘zoynak/i,'glasses'],[/bijuteriya/i,'ring'],[/ro‘mol|sharf/i,'scarf'],[/kamar/i,'belt'],[/kosmetika|parvarish/i,'lip']];
+function prodIcon(label,cat){const m=PMAP.find(x=>x[0].test(label));let k=m?m[1]:({Kiyim:'shirt',Sumka:'bag',Poyabzal:'shoe',Aksessuar:'ring','Bolalar kiyimi':'bear',Kosmetika:'lip'}[cat]||'tag');return PIC[k]}
 function samplePhoto(cat,label,i){
  const c=(CATI[cat]||['🛍️','#262016','#d4af37']).slice();c[0]=prodEmo(label,cat);const sh=['M0 0H400V300H0Z'];
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset="1" stop-color="#0d0c0a"/></linearGradient></defs><rect width="400" height="300" fill="url(#g)"/><circle cx="${90+i*110}" cy="${70+i*20}" r="${90-i*10}" fill="${c[2]}" opacity=".12"/><text x="200" y="165" font-size="96" text-anchor="middle">${c[0]}</text><text x="200" y="232" font-size="22" font-weight="700" fill="#f6e7b4" text-anchor="middle" font-family="sans-serif">${String(label).replace(/&/g,'&amp;').replace(/</g,'&lt;').slice(0,28)}</text><text x="200" y="272" font-size="13" fill="${c[2]}" text-anchor="middle" font-family="sans-serif" letter-spacing="2">NAMUNA RASM</text></svg>`;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset="1" stop-color="#0d0c0a"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#9c7a1e"/></linearGradient></defs><rect width="400" height="300" fill="url(#g)"/><circle cx="${90+i*110}" cy="${70+i*20}" r="${90-i*10}" fill="${c[2]}" opacity=".12"/><circle cx="200" cy="108" r="66" fill="none" stroke="#d4af37" stroke-opacity=".35" stroke-width="1.5"/><circle cx="200" cy="108" r="58" fill="#d4af37" fill-opacity=".07"/><g transform="translate(152,60) scale(1.5)" fill="rgba(212,175,55,.14)" stroke="url(#gl)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${prodIcon(label,cat)}</g><text x="200" y="232" font-size="22" font-weight="700" fill="#f6e7b4" text-anchor="middle" font-family="sans-serif" letter-spacing=".5">${String(label).replace(/&/g,'&amp;').replace(/</g,'&lt;').slice(0,28)}</text><text x="200" y="272" font-size="13" fill="${c[2]}" text-anchor="middle" font-family="sans-serif" letter-spacing="2">NAMUNA RASM</text></svg>`;
  return'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
 const CS=[
@@ -921,7 +940,7 @@ function applyOwnerV3(){
  save();
 }
 function applyContactsV4(){
- if(S.contactsV4)return;S.contactsV4=true;
+ if(S.contactsV5)return;S.contactsV5=true;
  S.contacts.forEach(c=>{
   const m=/^WX-(\d+)$/.exec(c.id),sm=m&&CS[+m[1]-1001];
   if(sm&&c.samplePhotos){c.sells=sm[0].slice();c.city=sm[1];c.minOrder=sm[2];
@@ -1009,7 +1028,7 @@ VIEWS.settings=()=>{
  if(isAdm())return adminHome();
  after.push(()=>{const f=$('#pf');if(f){const pp=$('#pph');pp.oninput=()=>{pp.value=fmtPh(pp.value.replace(/\D/g,'').slice(0,9))};f.onsubmit=e=>{e.preventDefault();const n=$('#pn').value.trim();if(n.length>1)S.user.name=n;const d=pp.value.replace(/\D/g,'');if(d.length===9)S.user.phone='+998 '+fmtPh(d);{const pc=$('#pc');if(pc)S.user.cargo=pc.value.trim().toUpperCase()}const u=S.users.find(x=>x.id===S.user.id);if(u){u.name=S.user.name;u.phone=S.user.phone}save();render();toast('Saqlandi')}}});
  return`<div class="sec" style="margin-top:4px"><h2>Profil</h2></div>
- <form id="pf" class="card ff"><label class="fl"><span>Ism</span><input id="pn" value="${esc(S.user.name)}"></label><label class="fl"><span>Telefon</span><span class="ph-in"><b>+998</b><input id="pph" inputmode="tel" maxlength="12" value="${esc(String(S.user.phone||'').replace(/^\+998\s?/,''))}"></span></label>${CG()?`<label class="fl"><span>Kargo ID</span><input id="pc" value="${esc(S.user.cargo)}" placeholder="AK-1024"></label>`:''}<div class="row sm mut">${ic('user','sm')} Telegram ID: ${esc(S.user.id)} · versiya 11.12-21:55</div><button class="btn gold w" type="submit">${ic('check','dk')} Saqlash</button></form>
+ <form id="pf" class="card ff"><label class="fl"><span>Ism</span><input id="pn" value="${esc(S.user.name)}"></label><label class="fl"><span>Telefon</span><span class="ph-in"><b>+998</b><input id="pph" inputmode="tel" maxlength="12" value="${esc(String(S.user.phone||'').replace(/^\+998\s?/,''))}"></span></label>${CG()?`<label class="fl"><span>Kargo ID</span><input id="pc" value="${esc(S.user.cargo)}" placeholder="AK-1024"></label>`:''}<div class="row sm mut">${ic('user','sm')} Telegram ID: ${esc(S.user.id)} · versiya 11.12-22:10</div><button class="btn gold w" type="submit">${ic('check','dk')} Saqlash</button></form>
  <div class="sec"><h2>Mening xaridlarim</h2></div>
  ${myOrders().map(o=>{const t=o.kind==='tariff'?tById(o.ref):pById(o.ref);const nm=t?(o.kind==='tariff'?t.name+' '+t.sub:t.title):'Buyurtma';return`<div class="ali">${ic('book')}<span class="t"><b>${esc(nm)}</b><small>${o.kind==='tariff'?'Tarif':'Dastur'} · ${fd(o.date)} · kod ${esc(o.code||'—')}${o.status==='no'&&o.reason?'<br>Sabab: '+esc(o.reason):''}</small></span>${o.status==='ok'?'<span class="badge ok">Faol</span>':o.status==='wait'?'<span class="badge w">Tekshirilmoqda</span>':'<span class="badge bad">Rad etildi</span>'}</div>`}).join('<div style="height:8px"></div>')||'<p class="empty">Xaridlar yo‘q</p>'}
  ${inviteBox()}
