@@ -1222,7 +1222,12 @@ function inviteBox(){
  return`<div class="sec"><h2>Do‘st taklif qilish</h2></div><div class="card"><button class="btn gold w" data-h="${on(()=>go({v:'invite'}))}">${ic('gift')} Kodim va sovg‘alar</button>${canEnter?`<div class="row mt" style="flex-wrap:nowrap"><input id="rcin" class="inp" placeholder="Menda taklif kodi bor" aria-label="Taklif kodi"><button class="btn" data-h="${on(()=>{const c=$('#rcin').value.trim().toUpperCase();if(!S.users.some(x=>refCode(x.id)===c&&x.id!==S.user.id)){toast('Kod topilmadi');return}u.refBy=c;save();render();toast('Kod qabul qilindi')})}">${ic('check')}</button></div>`:''}</div>`;
 }
 function adminLogin(){
- if(SRV){if(SA){role='admin';render();return}toast('Siz admin emassiz');return}
+ if(SRV){if(!SA){toast('Siz admin emassiz');return}
+  if(!S.srvPin){role='admin';render();return}
+  sheet(shHead('Admin kirishi')+`<form id="lf" class="ff"><label class="fl"><span>Admin PIN kod</span><input id="lp" type="password" inputmode="numeric" autocomplete="off"></label><button class="btn gold w" type="submit">${ic('crown','dk')} Kirish</button></form>`);
+  $('#lp').focus();
+  $('#lf').onsubmit=async e=>{e.preventDefault();const r=await api('pin.check',{pin:$('#lp').value});if(r&&r.ok){role='admin';closeSheet();render();toast('Xush kelibsiz, admin')}else toast((r&&r.err)||'PIN noto‘g‘ri')};
+  return}
  const ids=String(S.admin.ids).split(/[\s,]+/).filter(Boolean);
  if(tg&&ids.includes(String(S.user.id))){role='admin';render();return}
  sheet(shHead('Admin kirishi')+`<form id="lf" class="ff"><label class="fl"><span>PIN kod</span><input id="lp" type="password" inputmode="numeric" autocomplete="off"></label><button class="btn gold w" type="submit">${ic('crown','dk')} Kirish</button></form>`);
@@ -1304,10 +1309,14 @@ function readLogo(file){return new Promise((res,rej)=>{const r=new FileReader();
    if(Math.max(px(0,0),px(W-1,0),px(0,H-1),px(W-1,H-1))<40){for(let i=0;i<a.length;i+=4){const m=Math.max(a[i],a[i+1],a[i+2]);const al=Math.min(1,Math.max(0,(m-10)/60));const dv=Math.max(al,.35);a[i]=Math.min(255,a[i]/dv);a[i+1]=Math.min(255,a[i+1]/dv);a[i+2]=Math.min(255,a[i+2]/dv);a[i+3]=Math.round(al*a[i+3])}g.putImageData(d,0,0)}}catch(e){}
   let o=c.toDataURL('image/webp',.85);if(!o.startsWith('data:image/webp'))o=c.toDataURL('image/png');return o};
  let o=enc(460);if(o.length>260000)o=enc(340);res(o)};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+function pinSetSheet(){const has=!!S.srvPin;
+ sheet(shHead('Admin PIN kodi')+`<form id="pf2" class="ff"><p class="note" style="margin:0 0 8px">PIN admin panelga kirishda so‘raladi. Telefoningiz boshqaning qo‘liga tushsa ham admin panel ochilmaydi.</p>${has?'<label class="fl"><span>Hozirgi PIN</span><input id="po" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label>':''}<label class="fl"><span>Yangi PIN (4–8 raqam)${has?' — bo‘sh qoldirsangiz PIN o‘chadi':''}</span><input id="pn2" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><button class="btn gold w" type="submit">Saqlash</button></form>`);
+ $('#pf2').onsubmit=async e=>{e.preventDefault();const r=await api('pin.set',{old:has?$('#po').value:'',pin:$('#pn2').value.trim()});if(!r||r.err){toast((r&&r.err)||'Saqlanmadi');return}S.srvPin=!!r.pinSet;closeSheet();render();toast(r.pinSet?'PIN o‘rnatildi':'PIN o‘chirildi')}}
 VIEWS['a-general']=()=>{
  after.push(()=>{const f=document.getElementById('lgf');if(f)f.onchange=async()=>{const file=f.files[0];if(!file)return;try{S.brand.logo=await readLogo(file);save();render();toast('Logotip yangilandi')}catch(e){toast('Rasmni o‘qib bo‘lmadi')}}});
  const o={name:S.brand.name,tag:S.brand.tag,hero:heroText(),bot:S.cargo.bot,stages:S.stages,cats:S.cats,pin:S.admin.pin,ids:S.admin.ids};
  return backBtn('Umumiy')+`<div class="card" style="text-align:center"><img src="${esc(LOGO())}" alt="" style="width:132px;height:132px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(212,175,55,.35))"><p class="mut sm" style="margin:8px 0 12px">${S.brand.logo?'Logotip: o‘zingiz yuklagan':'Logotip: standart'}</p><label class="up">${ic('upload','sm')} Logotip yuklash<input id="lgf" type="file" accept="image/*" hidden></label>${S.brand.logo?`<button class="btn w mt" data-h="${on(()=>{delete S.brand.logo;save();render();toast('Standart logotip qaytarildi')})}">Standart logotipga qaytarish</button>`:''}<p class="note" style="margin-top:10px">Eng yaxshisi — kvadrat, qora yoki shaffof fonli rasm. Qora fon avtomatik olib tashlanadi.</p></div><div class="card mt"><div class="kv"><span>Nom</span><b>${esc(o.name)}</b><span></span><span>Kargo bot</span><b>${esc(o.bot)}</b><span></span><span>Bosqichlar</span><b>${o.stages.length} ta</b><span></span><span>Toifalar</span><b>${o.cats.length} ta</b><span></span><span>Admin ID’lar</span><b>${esc(o.ids||'—')}</b><span></span></div>
+ ${SRV&&SA?`<button class="btn w mt" data-h="${on(pinSetSheet)}">${ic('lock')} Admin PIN kodi (${S.srvPin?'o‘rnatilgan':'qo‘yilmagan'})</button>`:''}
  <button class="btn gold w mt" data-h="${on(()=>form('Umumiy sozlamalar',[{k:'name',l:'Ilova nomi',req:1},{k:'tag',l:'Shior (tepada, kichik yozuv)'},{k:'hero',l:'Bosh sahifa matni (mijoz ismi ostida; bo‘sh qoldirsangiz chiqmaydi)',t:'textarea',rows:3},{k:'bot',l:'«ID olish» bot havolasi',ph:'https://t.me/...'},{k:'stages',l:'Reys bosqichlari',t:'lines'},{k:'cats',l:'Do‘kon toifalari',t:'lines'},...(SRV?[]:[{k:'pin',l:'Admin PIN'}]),{k:'ids',l:'Admin Telegram ID’lari',ph:'123456789, 987654321'}],o,x=>{S.brand.name=x.name;S.brand.tag=x.tag;S.brand.hero=x.hero;S.cargo.bot=x.bot;S.stages=x.stages.length?x.stages:S.stages;S.cats=x.cats;if(!SRV)S.admin.pin=x.pin;S.admin.ids=x.ids;if(SRV)api('admins.set',{ids:x.ids}).then(r=>{if(r.ids){S.admin.ids=r.ids;render()}})}))}">${ic('edit','dk')} Tahrirlash</button></div>`;
 };
 const newTariff=cid=>({id:uid(),course:cid||(S.courses[0]||{}).id,name:'',sub:'TARIFI',slogan:'',price:'',unit:'so‘m',old:'',badge:'',style:'light',items:[],programs:[],bonuses:[],contact:''});
@@ -1447,7 +1456,7 @@ function applyBoot(r,noCfg){
  if(r.config&&!noCfg){PUBK.forEach(k=>{if(r.config[k]!==undefined)S[k]=r.config[k]});fill();if(applyC150()&&r.admin)setTimeout(()=>srvPush(true),300)}
  const m=r.me||{};
  S.user=Object.assign(S.user||{},{id:m.id,name:m.name||r.tgName||'',phone:m.phone||'',reg:!!(m.name&&m.phone)||!!r.admin,done:m.done||{},last:m.last||null});
- S.orders=r.orders||[];S.notes=r.notes||[];S.contacts=[];S.srvOk=true;S.srvAdm=!!r.admin;
+ S.orders=r.orders||[];S.notes=r.notes||[];S.contacts=[];S.srvOk=true;S.srvAdm=!!r.admin;if(r.admin)S.srvPin=!!r.pinSet;
  if(r.admin){S.users=r.users||[];S.msgs=r.msgs||[];S.admin=S.admin||{};S.admin.ids=r.adminIds||'';S.admin.pin='';}
  else{S.users=[Object.assign({devices:[],coupons:[],grants:[]},m)].concat(r.invited||[]);S.msgs=[]}
  const u=S.users.find(x=>x.id===S.user.id);if(u)u.refBy=u.refBy||m.refBy||'';
